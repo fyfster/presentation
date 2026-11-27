@@ -3,7 +3,7 @@
 // Variabila CHROME_PATH poate indica alt executabil Chrome/Chromium.
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { chromium } from 'playwright-core';
+import { chromium, devices } from 'playwright-core';
 import { startServer } from './serve.mjs';
 
 const outArg = process.argv.indexOf('--out');
@@ -68,6 +68,39 @@ for (const [vpName, vp] of Object.entries(viewports)) {
     check(brokenImages.length === 0, `[${vpName}] ${name}: imagini încărcate`, brokenImages);
     await page.screenshot({ path: join(outDir, `${vpName}-${name}.png`), fullPage: true });
     await page.close();
+  }
+  await context.close();
+}
+
+// 1b. Telefoane și tablete reale (emulare mobilă): pagina nu are voie să fie lărgită de niciun element.
+// Pe Android, un element prea lat face browserul să micșoreze pagina și lasă un gol în dreapta.
+for (const name of ['Galaxy S9+', 'iPhone SE', 'Pixel 7', 'iPhone 14 Pro Max', 'Pixel 7 landscape', 'iPad Mini']) {
+  const d = devices[name];
+  const context = await browser.newContext({ ...d });
+  await context.addInitScript(() => localStorage.setItem('cartondesign-cos-v1', JSON.stringify([
+    { productId: 'raft-fanta', options: { module: '4', dispunere: 'vertical' }, qty: 12 },
+    { productId: 'taburet-muchie', options: { finisaj: 'alb' }, qty: 2 },
+  ])));
+  const page = await context.newPage();
+  for (const [pageName, path] of pages) {
+    await page.goto(BASE + path, { waitUntil: 'networkidle' });
+    const r = await page.evaluate(() => {
+      const cw = document.documentElement.clientWidth;
+      const header = [...document.querySelectorAll('.site-header__inner > *')]
+        .filter((el) => getComputedStyle(el).display !== 'none' && el.getBoundingClientRect().right > cw + 0.5)
+        .map((el) => el.className);
+      return { iw: innerWidth, header };
+    });
+    check(r.iw === d.viewport.width && r.header.length === 0, `[${name}] ${pageName}: pagina are lățimea ecranului, antetul încape`, r);
+  }
+  if (d.viewport.width <= 1120) {
+    await page.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
+    await page.locator('.menu-toggle').click();
+    check((await page.evaluate(() => innerWidth)) === d.viewport.width, `[${name}] meniul deschis nu lărgește pagina`);
+  }
+  if (name === 'Pixel 7') {
+    await page.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
+    await page.screenshot({ path: join(outDir, 'telefon-pixel7.png') });
   }
   await context.close();
 }

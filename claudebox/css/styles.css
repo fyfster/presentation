@@ -279,18 +279,22 @@ button { cursor: pointer; }
   position: relative;
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: clamp(0.5rem, 2.2vw, 1.25rem);
   height: var(--header-h);
+  /* plasă de siguranță: antetul nu poate lărgi pagina pe telefon (meniul deschis rămâne vizibil pe verticală) */
+  overflow-x: clip;
 }
 
 .logo {
   position: relative;
   display: inline-flex;
   align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
   min-height: 44px;
   padding-right: 0.55rem;
   font-family: var(--font-display);
-  font-size: 1.75rem;
+  font-size: clamp(1.25rem, 0.9rem + 2.4vw, 1.75rem);
   font-weight: 800;
   letter-spacing: -0.05em;
   line-height: 1;
@@ -409,11 +413,12 @@ button { cursor: pointer; }
     background: none;
   }
 }
-@media (max-width: 400px) {
-  .site-header .logo { font-size: 1.45rem; }
+/* Pe telefoane, coșul și meniul devin butoane compacte cu iconiță; textul rămâne pentru cititoarele de ecran. */
+@media (max-width: 560px) {
   .cart-link__label, .menu-toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .cart-link { padding-left: 0.6rem; }
-  .menu-toggle { padding-inline: 0.75rem; }
+  .cart-link { flex: none; gap: 0.3rem; padding: 0.25rem 0.3rem 0.25rem 0.55rem; }
+  .menu-toggle { flex: none; justify-content: center; width: 44px; height: 44px; padding: 0; }
+  .site-header .logo::after { top: 0.5rem; width: 0.45rem; height: 0.45rem; }
 }
 
 /* ---------- Secțiuni ---------- */
