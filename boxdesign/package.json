@@ -1,0 +1,14 @@
+{
+  "name": "pliu-concept-store",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 3000",
+    "build": "node scripts/build.mjs",
+    "lint": "eslint app.js config.js scripts tests",
+    "typecheck": "tsc --allowJs --checkJs --noEmit --target ES2022 --module ESNext --moduleResolution bundler --lib ES2022,DOM config.js",
+    "test": "node --test tests/store.test.mjs"
+  },
+  "devDependencies": { "eslint": "^9.39.0", "jsdom": "^26.1.0", "typescript": "^5.9.3" }
+}

@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raw Receipts Boutique – Where Beauty Meets Confidence | Anna, TX</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:  #080608;
+    --dark:   #100D12;
+    --card:   #161218;
+    --gold:   #C8A84A;
+    --gold-l: #E8C870;
+    --gold-d: rgba(200,168,74,0.15);
+    --pink:   #D4889A;
+    --pink-l: #F0B0C0;
+    --pink-d: rgba(212,136,154,0.12);
+    --white:  #F8F4EE;
+    --grey:   #807878;
+    --mid:    #504848;
+    --border: rgba(200,168,74,0.15);
+    --bord-p: rgba(212,136,154,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── SHIMMER TOP ── */
+  .shimmer-top {
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--pink-l), var(--gold), transparent);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 3px; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.3rem 4rem;
+    background: rgba(8,6,8,0.92);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    display: flex; flex-direction: column;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .nav-logo .raw {
+    font-size: 1.5rem; font-weight: 300; font-style: italic;
+    color: var(--gold-l); letter-spacing: 0.08em; line-height: 1;
+  }
+  .nav-logo .receipts {
+    font-size: 1.1rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--white); line-height: 1;
+  }
+  .nav-logo .sub {
+    font-size: 0.55rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--grey); margin-top: 0.15rem; font-family: 'DM Sans', sans-serif;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--grey);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold-l); }
+
+  .nav-cta {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); text-decoration: none;
+    padding: 0.6rem 1.5rem;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: all 0.35s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--black); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 22px; height: 1px; background: var(--white); display: block; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr;
+  }
+
+  /* left panel */
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 9rem 4rem 5rem 5rem;
+    background: var(--black); position: relative; z-index: 2;
+  }
+  /* subtle sparkle dots */
+  .hero-left::before {
+    content: '';
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(200,168,74,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 15%, rgba(212,136,154,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 65%, rgba(200,168,74,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 80%, rgba(212,136,154,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 55% 45%, rgba(200,168,74,0.3) 0%, transparent 100%);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); font-weight: 500;
+    display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.8rem;
+    opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
+    position: relative; z-index: 1;
+  }
+  .hero-eyebrow::before { content: '✦'; font-size: 0.7rem; animation: spin-s 4s linear infinite; }
+  .hero-eyebrow::after  { content: '✦'; font-size: 0.7rem; animation: spin-s 4s linear infinite reverse; }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 6rem);
+    font-weight: 300; line-height: 1.0; margin-bottom: 0.3rem;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.9s 0.25s forwards;
+  }
+  .hero-title .raw-t {
+    font-style: italic; color: var(--gold-l); display: block;
+  }
+  .hero-title .receipts-t {
+    display: block; font-weight: 600; letter-spacing: 0.08em;
+    font-size: 0.85em;
+  }
+  .hero-title .boutique-t {
+    display: block; font-weight: 300; font-size: 0.6em;
+    letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--pink-l); margin-top: 0.3rem;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.3rem); font-style: italic; font-weight: 300;
+    color: var(--grey); margin-bottom: 2rem; line-height: 1.65;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-tagline strong { color: var(--pink-l); font-weight: 400; }
+
+  .hero-chips {
+    display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+  }
+  .chip {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--border);
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.06em;
+    color: var(--grey); background: rgba(200,168,74,0.05);
+    transition: all 0.3s;
+  }
+  .chip:hover { border-color: var(--gold); color: var(--gold-l); background: var(--gold-d); }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .btn-gold {
+    background: var(--gold); color: var(--black);
+    text-decoration: none; padding: 1rem 2.2rem;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: all 0.35s;
+    box-shadow: 0 0 30px rgba(200,168,74,0.25);
+  }
+  .btn-gold:hover { background: var(--gold-l); transform: translateY(-2px); box-shadow: 0 0 50px rgba(200,168,74,0.4); }
+  .btn-border {
+    border: 1px solid var(--bord-p); color: var(--pink-l);
+    text-decoration: none; padding: 0.95rem 2.2rem;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: all 0.35s;
+  }
+  .btn-border:hover { border-color: var(--pink-l); background: var(--pink-d); }
+
+  .hero-socials {
+    display: flex; align-items: center; gap: 1.2rem; margin-top: 2.5rem;
+    border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.5rem;
+    position: relative; z-index: 1;
+    opacity: 0; animation: fadeUp 0.8s 0.75s forwards;
+  }
+  .hero-socials span { font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--mid); font-weight: 500; }
+  .social-pill {
+    display: flex; align-items: center; gap: 0.5rem;
+    border: 1px solid var(--border); padding: 0.4rem 0.9rem;
+    font-size: 0.72rem; font-weight: 500; color: var(--gold);
+    text-decoration: none; transition: all 0.3s;
+  }
+  .social-pill:hover { background: var(--gold-d); border-color: var(--gold); }
+
+  /* right panel */
+  .hero-right {
+    position: relative; overflow: hidden;
+    opacity: 0; animation: fadeIn 1.2s 0.3s forwards;
+  }
+  .hr-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(145deg, #1A1018, #0D0A10, #1A0F18);
+  }
+  .hr-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      45deg, transparent 0px, transparent 30px,
+      rgba(200,168,74,0.5) 30px, rgba(200,168,74,0.5) 31px
+    );
+  }
+  .hr-glow {
+    position: absolute; top: 20%; left: 20%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(212,136,154,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hr-content {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; padding: 3rem;
+  }
+  .hr-main-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(5rem, 12vw, 10rem);
+    font-weight: 300; font-style: italic;
+    color: rgba(200,168,74,0.08);
+    line-height: 0.9; user-select: none;
+    text-align: center; letter-spacing: 0.03em;
+  }
+  .hr-badge {
+    position: absolute; bottom: 4rem; left: 50%; transform: translateX(-50%);
+    background: rgba(22,18,24,0.95); border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    padding: 1.5rem 2.5rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    animation: fadeUp 1s 1.2s both;
+    white-space: nowrap;
+  }
+  .hrb-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: var(--gold-l); line-height: 1;
+  }
+  .hrb-sep { width: 1px; height: 50px; background: var(--border); }
+  .hrb-text { }
+  .hrb-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--grey); }
+  .hrb-val { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-style: italic; color: var(--white); margin-top: 0.2rem; }
+
+  /* ── MARQUEE ── */
+  .marquee { overflow: hidden; background: var(--gold); padding: 0.85rem 0; }
+  .marquee-track { display: flex; animation: marquee 24s linear infinite; white-space: nowrap; }
+  .mi { padding: 0 2.2rem; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(8,6,8,0.75); }
+  .ms { color: rgba(8,6,8,0.35); padding: 0 0.5rem; }
+
+  /* ── SECTION HELPERS ── */
+  .eyebrow {
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
+    margin-bottom: 1rem; display: flex; align-items: center; gap: 0.7rem;
+  }
+  .ey-gold { color: var(--gold); }
+  .ey-gold::before { content: ''; width: 20px; height: 1px; background: var(--gold); }
+  .ey-pink { color: var(--pink); }
+  .ey-pink::before { content: ''; width: 20px; height: 1px; background: var(--pink); }
+
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 300; line-height: 1.05;
+  }
+  .sec-title em { font-style: italic; color: var(--gold-l); }
+  .sec-title .pink-em { font-style: italic; color: var(--pink-l); }
+
+  /* ── SERVICES / PRICING ── */
+  .services {
+    padding: 9rem 5rem; background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    position: relative; z-index: 1; overflow: hidden;
+  }
+  .services::before {
+    content: '✦';
+    position: absolute; bottom: -3rem; right: 2rem;
+    font-size: 20rem; color: rgba(200,168,74,0.02);
+    pointer-events: none; line-height: 1;
+  }
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 5rem;
+  }
+  .services-link {
+    color: var(--gold); text-decoration: none; font-size: 0.75rem;
+    font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    border-bottom: 1px solid rgba(200,168,74,0.3); padding-bottom: 0.2rem;
+    transition: opacity 0.3s;
+  }
+  .services-link:hover { opacity: 0.7; }
+
+  .pricing-cards {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: rgba(255,255,255,0.04);
+    max-width: 1200px; margin: 0 auto;
+  }
+  .pc {
+    background: var(--dark); padding: 3rem 2.5rem;
+    position: relative; overflow: hidden;
+    transition: background 0.4s;
+    border-bottom: 2px solid transparent;
+  }
+  .pc:hover { background: #1A1520; border-bottom-color: var(--gold); }
+  .pc-num {
+    position: absolute; top: 1.5rem; right: 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 300; font-style: italic;
+    color: rgba(200,168,74,0.05); line-height: 1; pointer-events: none;
+    transition: color 0.4s;
+  }
+  .pc:hover .pc-num { color: rgba(200,168,74,0.1); }
+  .pc-icon { font-size: 2rem; margin-bottom: 1.5rem; display: block; }
+  .pc-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 400; color: var(--white);
+    margin-bottom: 0.5rem; letter-spacing: 0.03em;
+  }
+  .pc-items { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .pc-item {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.82rem; color: var(--grey); padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .pc-item:last-child { border-bottom: none; }
+  .pc-item-name { flex: 1; }
+  .pc-item-price { color: var(--gold-l); font-weight: 600; font-size: 0.85rem; }
+  .pc-range {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--gold); font-weight: 300; font-style: italic;
+    margin-top: auto;
+  }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 9rem 5rem; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 7rem;
+    align-items: center; max-width: 1400px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .about-visual { position: relative; }
+  .av-main {
+    background: var(--card); border: 1px solid var(--border);
+    aspect-ratio: 3/4;
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+  }
+  .av-main::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--pink-l), transparent);
+  }
+  .av-center {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem; font-weight: 300; font-style: italic;
+    color: rgba(200,168,74,0.06); line-height: 1; user-select: none;
+    flex-direction: column; gap: 0;
+  }
+  .av-bottom {
+    position: relative; z-index: 1; padding: 2.5rem;
+    background: linear-gradient(to top, rgba(8,6,8,0.95), transparent);
+    width: 100%;
+  }
+  .av-bottom h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 300; font-style: italic;
+    color: var(--white); margin-bottom: 0.3rem;
+  }
+  .av-bottom p { font-size: 0.72rem; color: var(--grey); letter-spacing: 0.12em; text-transform: uppercase; }
+  .av-badge {
+    position: absolute; top: -1.2rem; right: -1.2rem;
+    background: var(--gold); width: 120px; height: 120px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    animation: float-gentle 3s ease-in-out infinite;
+  }
+  .avb-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; font-weight: 300; color: var(--black); line-height: 1; }
+  .avb-label { font-size: 0.55rem; font-weight: 700; color: rgba(8,6,8,0.6); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 0.2rem; }
+
+  .av-float {
+    position: absolute; bottom: -2rem; left: -2rem;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+  }
+  .avf-icon { font-size: 1.3rem; }
+  .avf-text { }
+  .avf-num { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--gold-l); line-height: 1; }
+  .avf-label { font-size: 0.62rem; color: var(--grey); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  .about-content { }
+  .about-text { font-size: 0.9rem; line-height: 1.95; color: var(--grey); margin-bottom: 1rem; }
+  .about-quote {
+    border-left: 2px solid var(--gold); padding-left: 1.2rem;
+    margin: 1.5rem 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.15rem; color: var(--white); line-height: 1.6;
+  }
+  .about-divider { width: 40px; height: 1px; background: var(--gold); opacity: 0.4; margin: 1.5rem 0; }
+  .about-list { display: flex; flex-direction: column; gap: 0.7rem; }
+  .al-item {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.85rem; font-weight: 500; color: var(--white);
+  }
+  .al-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+  /* ── GALLERY ── */
+  .gallery {
+    padding: 9rem 5rem; background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    position: relative; z-index: 1;
+  }
+  .gallery-header { text-align: center; margin-bottom: 4rem; }
+  .gallery-mosaic {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 260px 260px;
+    gap: 6px; max-width: 1300px; margin: 0 auto;
+  }
+  .gm {
+    position: relative; overflow: hidden;
+    background: var(--card); border: 1px solid rgba(255,255,255,0.04);
+    cursor: pointer;
+  }
+  .gm:nth-child(1) { grid-column: 1/3; }
+  .gm:nth-child(6) { grid-column: 3/5; }
+  .gm-inner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; transition: transform 0.6s; }
+  .gm:hover .gm-inner { transform: scale(1.06); }
+  .gm-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,6,8,0.85) 0%, transparent 60%); opacity: 0; transition: opacity 0.4s; }
+  .gm:hover .gm-overlay { opacity: 1; }
+  .gm-label {
+    position: absolute; bottom: 1rem; left: 1.5rem; right: 1.5rem;
+    transform: translateY(10px); opacity: 0; transition: all 0.4s; z-index: 1;
+  }
+  .gm:hover .gm-label { transform: translateY(0); opacity: 1; }
+  .gm-label span { display: block; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+  .gm-label strong { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; color: white; }
+
+  .gb1 { background: linear-gradient(145deg, #1A1020, #0D0810); }
+  .gb2 { background: linear-gradient(145deg, #200C14, #100608); }
+  .gb3 { background: linear-gradient(145deg, #18100A, #0D0806); }
+  .gb4 { background: linear-gradient(145deg, #120A18, #080510); }
+  .gb5 { background: linear-gradient(145deg, #200A10, #120608); }
+  .gb6 { background: linear-gradient(145deg, #0A1018, #060810); }
+  .gb7 { background: linear-gradient(145deg, #1A0C10, #0D0608); }
+  .gb8 { background: linear-gradient(145deg, #100A1A, #080610); }
+
+  /* ── SCHEDULE ── */
+  .schedule {
+    background: var(--dark); padding: 7rem 5rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center; border-top: 1px solid rgba(255,255,255,0.04);
+    position: relative; z-index: 1; overflow: hidden;
+  }
+  .schedule::after {
+    content: '✦'; position: absolute; right: 3rem; bottom: -2rem;
+    font-size: 18rem; color: rgba(200,168,74,0.02); pointer-events: none;
+  }
+  .sched-content .sec-title { margin-bottom: 1rem; }
+  .sched-text { font-size: 0.9rem; color: var(--grey); line-height: 1.85; margin-bottom: 2rem; }
+  .sched-ctas { display: flex; flex-direction: column; gap: 0.8rem; }
+  .sched-cta {
+    display: flex; align-items: center; gap: 1rem;
+    border: 1px solid var(--border); padding: 1rem 1.5rem;
+    text-decoration: none; color: var(--white);
+    background: rgba(200,168,74,0.04);
+    transition: all 0.3s;
+  }
+  .sched-cta:hover { border-color: var(--gold); background: var(--gold-d); transform: translateX(6px); }
+  .sc-icon { font-size: 1.2rem; }
+  .sc-label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; font-weight: 600; }
+  .sc-val { font-size: 0.9rem; font-weight: 500; }
+
+  .sched-table { border: 1px solid var(--border); }
+  .st-header {
+    background: var(--gold); padding: 1.5rem 2rem;
+  }
+  .st-header h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-style: italic; color: var(--black);
+  }
+  .st-header p { font-size: 0.75rem; color: rgba(8,6,8,0.6); margin-top: 0.2rem; }
+  .st-rows { }
+  .st-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0.9rem 1.5rem;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 0.85rem;
+  }
+  .st-row:last-child { border-bottom: none; }
+  .st-day { color: var(--grey); font-weight: 500; }
+  .st-hours { font-family: 'Cormorant Garamond', serif; font-size: 1rem; color: var(--white); }
+  .closed { color: var(--mid); font-size: 0.78rem; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    padding: 9rem 5rem; background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.04);
+    position: relative; z-index: 1;
+  }
+  .test-header { text-align: center; margin-bottom: 5rem; }
+  .test-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: rgba(255,255,255,0.04);
+    max-width: 1200px; margin: 0 auto;
+  }
+  .tc {
+    background: var(--black); padding: 2.8rem;
+    transition: background 0.3s;
+  }
+  .tc:hover { background: var(--card); }
+  .tc-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; color: var(--gold); opacity: 0.3;
+    line-height: 0.5; margin-bottom: 1.2rem; font-weight: 300;
+  }
+  .tc-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic; line-height: 1.75;
+    color: rgba(248,244,238,0.65); margin-bottom: 1.8rem;
+  }
+  .tc-line { width: 25px; height: 1px; background: var(--gold); opacity: 0.4; margin-bottom: 1.2rem; }
+  .tc-name { font-size: 0.82rem; font-weight: 600; color: var(--gold-l); }
+  .tc-role { font-size: 0.72rem; color: var(--grey); margin-top: 0.2rem; }
+
+  .follower-strip {
+    display: flex; align-items: center; justify-content: center; gap: 3rem;
+    margin-top: 5rem; border: 1px solid var(--border); padding: 3rem;
+    max-width: 800px; margin: 5rem auto 0;
+  }
+  .fs-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem; font-weight: 300; color: var(--gold-l); line-height: 1;
+  }
+  .fs-sep { width: 1px; height: 80px; background: var(--border); }
+  .fs-text { }
+  .fs-label { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); margin-bottom: 0.3rem; }
+  .fs-tagline { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-style: italic; color: var(--white); }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 9rem 5rem; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 7rem;
+    max-width: 1400px; margin: 0 auto; align-items: start;
+    position: relative; z-index: 1;
+  }
+  .contact-left .sec-title { margin-bottom: 2rem; }
+  .contact-text { font-size: 0.9rem; color: var(--grey); line-height: 1.85; margin-bottom: 2rem; }
+  .contact-cards { display: flex; flex-direction: column; gap: 0.8rem; }
+  .cc {
+    display: flex; align-items: center; gap: 1.2rem;
+    border: 1px solid var(--border); padding: 1.2rem 1.5rem;
+    background: rgba(200,168,74,0.03); text-decoration: none; color: var(--white);
+    transition: all 0.3s;
+  }
+  .cc:hover { border-color: var(--gold); background: var(--gold-d); transform: translateX(5px); }
+  .cc-icon { width: 42px; height: 42px; min-width: 42px; background: var(--gold-d); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .cc-lbl { font-size: 0.62rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
+  .cc-val { font-size: 0.9rem; font-weight: 500; }
+
+  .contact-right { }
+  .map-frame { border: 1px solid var(--border); overflow: hidden; height: 340px; filter: saturate(0.15) brightness(0.5); }
+  .map-frame iframe { width: 100%; height: 100%; border: none; }
+  .map-btn {
+    display: block; text-align: center; margin-top: 0.8rem;
+    background: var(--gold); color: var(--black); text-decoration: none;
+    padding: 1rem; font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .map-btn:hover { background: var(--gold-l); }
+
+  /* ── CTA ── */
+  .cta-final {
+    background: var(--dark); padding: 8rem 5rem; text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.04); position: relative; z-index: 1; overflow: hidden;
+  }
+  .cta-final::before {
+    content: '✦';
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 25rem; color: rgba(200,168,74,0.02); pointer-events: none; line-height: 1;
+  }
+  .cta-final h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 5.5rem); font-weight: 300;
+    color: var(--white); margin-bottom: 0.5rem; position: relative; z-index: 1;
+  }
+  .cta-final h2 em { color: var(--gold-l); font-style: italic; }
+  .cta-final p { color: var(--grey); font-size: 1rem; line-height: 1.75; margin-bottom: 2.5rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .cta-final .btn-gold { display: inline-block; font-size: 0.85rem; padding: 1.1rem 2.8rem; }
+
+  /* ── FOOTER ── */
+  footer { background: #050405; border-top: 1px solid rgba(255,255,255,0.04); padding: 4rem 5rem 2rem; position: relative; z-index: 1; }
+  .footer-shimmer { height: 1px; background: linear-gradient(90deg, transparent, var(--gold), var(--pink-l), var(--gold), transparent); margin-bottom: 3rem; }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem;
+    padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.04); margin-bottom: 2rem;
+  }
+  .footer-logo-wrap { }
+  .footer-raw { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; font-style: italic; color: var(--gold-l); display: block; line-height: 1; }
+  .footer-receipts { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--white); display: block; letter-spacing: 0.1em; }
+  .footer-tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; color: rgba(248,244,238,0.25); font-size: 0.88rem; line-height: 1.75; margin-top: 0.8rem; max-width: 260px; }
+  .footer-col h4 { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.65rem; }
+  .footer-col a { color: rgba(248,244,238,0.3); text-decoration: none; font-size: 0.84rem; transition: color 0.3s; }
+  .footer-col a:hover { color: rgba(248,244,238,0.75); }
+  .footer-bottom { display: flex; justify-content: space-between; color: rgba(248,244,238,0.15); font-size: 0.72rem; }
+
+  /* ── ANIMS ── */
+  @keyframes fadeUp    { from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn    { from{opacity:0}to{opacity:1} }
+  @keyframes marquee   { from{transform:translateX(0)}to{transform:translateX(-50%)} }
+  @keyframes shimmer   { 0%,100%{opacity:0.6}50%{opacity:1} }
+  @keyframes spin-s    { from{transform:rotate(0deg)}to{transform:rotate(360deg)} }
+  @keyframes float-gentle { 0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)} }
+
+  /* ── MOBILE ── */
+  @media(max-width:900px){
+    nav{padding:1rem 1.5rem;}
+    .nav-links,.nav-cta{display:none;}
+    .hamburger{display:flex;}
+    nav.open .nav-links{
+      display:flex;flex-direction:column;
+      position:fixed;inset:0;top:65px;
+      background:var(--black);
+      padding:3rem 2rem;align-items:center;justify-content:center;
+      gap:1.5rem;z-index:99;
+    }
+    .hero{grid-template-columns:1fr;min-height:auto;}
+    .hero-left{padding:7rem 1.8rem 3rem;}
+    .hero-right{height:60vw;min-height:280px;}
+    .services{padding:4rem 1.5rem;}
+    .services-header{flex-direction:column;gap:1rem;align-items:flex-start;}
+    .pricing-cards{grid-template-columns:1fr;}
+    .about{grid-template-columns:1fr;padding:4rem 1.5rem;gap:4rem;}
+    .av-badge{top:-1rem;right:0;width:90px;height:90px;}
+    .av-float{bottom:-1rem;left:0;}
+    .gallery{padding:4rem 1.5rem;}
+    .gallery-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+    .gm:nth-child(1),.gm:nth-child(6){grid-column:auto;}
+    .gm{min-height:180px;}
+    .schedule{grid-template-columns:1fr;padding:4rem 1.5rem;gap:3rem;}
+    .testimonials{padding:4rem 1.5rem;}
+    .test-grid{grid-template-columns:1fr;}
+    .contact{grid-template-columns:1fr;padding:4rem 1.5rem;gap:3rem;}
+    .map-frame{height:260px;}
+    .cta-final{padding:5rem 1.5rem;}
+    footer{padding:3rem 1.5rem 1.5rem;}
+    .footer-top{grid-template-columns:1fr;gap:2rem;}
+    .footer-bottom{flex-direction:column;gap:0.5rem;}
+  }
+</style>
+</head>
+<body>
+
+<div class="shimmer-top"></div>
+
+<nav id="nav">
+  <div class="nav-logo">
+    <span class="raw">Raw Receipts</span>
+    <span class="receipts">Boutique</span>
+    <span class="sub">Where Beauty Meets Confidence</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#book">Book</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="sms:+14697908745" class="nav-cta">✨ Book Now</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Anna, TX · Hairstylist · Yahiness</div>
+    <h1 class="hero-title">
+      <span class="raw-t">Raw Receipts</span>
+      <span class="receipts-t">Boutique</span>
+      <span class="boutique-t">Where Beauty Meets Confidence</span>
+    </h1>
+    <p class="hero-tagline">
+      Your stylist is <strong>Yahiness</strong> — specializing in locs, braids, twists and protective styles.
+      Serving Anna, TX and surrounding areas.
+    </p>
+    <div class="hero-chips">
+      <span class="chip">💫 Locs</span>
+      <span class="chip">🌀 Braids</span>
+      <span class="chip">🔀 2 Strand Twist</span>
+      <span class="chip">🪡 Loc Crochet</span>
+      <span class="chip">✂️ Protective Styles</span>
+      <span class="chip">👧 Kids Welcome</span>
+    </div>
+    <div class="hero-actions">
+      <a href="sms:+14697908745" class="btn-gold">✨ Text to Book</a>
+      <a href="tel:+14697908745" class="btn-border">📞 469-790-8745</a>
+    </div>
+    <div class="hero-socials">
+      <span>Follow the work</span>
+      <a href="https://www.instagram.com/yahinesssoraw777" target="_blank" class="social-pill">📸 @yahinesssoraw777</a>
+      <a href="https://tiktok.com/@Yahiness.N" target="_blank" class="social-pill">🎵 TikTok</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hr-bg"></div>
+    <div class="hr-pattern"></div>
+    <div class="hr-glow"></div>
+    <div class="hr-content">
+      <div class="hr-main-text">RAW<br>RECEIPTS</div>
+    </div>
+    <div class="hr-badge">
+      <div class="hrb-num">3.3K</div>
+      <div class="hrb-sep"></div>
+      <div class="hrb-text">
+        <div class="hrb-label">Facebook Followers</div>
+        <div class="hrb-val">"Where Beauty Meets Confidence"</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="mi">Locs</span><span class="ms">✦</span>
+    <span class="mi">Braids</span><span class="ms">✦</span>
+    <span class="mi">2 Strand Twist</span><span class="ms">✦</span>
+    <span class="mi">Loc Crochet</span><span class="ms">✦</span>
+    <span class="mi">Protective Styles</span><span class="ms">✦</span>
+    <span class="mi">Anna TX</span><span class="ms">✦</span>
+    <span class="mi">Yahiness</span><span class="ms">✦</span>
+    <span class="mi">Raw Receipts Boutique</span><span class="ms">✦</span>
+    <span class="mi">Locs</span><span class="ms">✦</span>
+    <span class="mi">Braids</span><span class="ms">✦</span>
+    <span class="mi">2 Strand Twist</span><span class="ms">✦</span>
+    <span class="mi">Loc Crochet</span><span class="ms">✦</span>
+    <span class="mi">Protective Styles</span><span class="ms">✦</span>
+    <span class="mi">Anna TX</span><span class="ms">✦</span>
+    <span class="mi">Yahiness</span><span class="ms">✦</span>
+    <span class="mi">Raw Receipts Boutique</span><span class="ms">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES / PRICING -->
+<section class="services" id="services">
+  <div class="services-header js-reveal">
+    <div>
+      <p class="eyebrow ey-gold">Services & Pricing</p>
+      <h2 class="sec-title">The <em>Menu</em></h2>
+    </div>
+    <a href="sms:+14697908745" class="services-link">Book a Service →</a>
+  </div>
+  <div class="pricing-cards">
+
+    <!-- LOCS -->
+    <div class="pc js-reveal">
+      <div class="pc-num">01</div>
+      <span class="pc-icon">💫</span>
+      <div class="pc-name">Locs</div>
+      <div class="pc-items">
+        <div class="pc-item"><span class="pc-item-name">Standard Locs</span><span class="pc-item-price">$85</span></div>
+        <div class="pc-item"><span class="pc-item-name">Parts not visible & matted</span><span class="pc-item-price">$110</span></div>
+        <div class="pc-item"><span class="pc-item-name">Wash</span><span class="pc-item-price">$10</span></div>
+        <div class="pc-item"><span class="pc-item-name">Style</span><span class="pc-item-price">$10</span></div>
+        <div class="pc-item"><span class="pc-item-name">Loc Crochet Repair</span><span class="pc-item-price">~7.5hrs</span></div>
+      </div>
+      <div class="pc-range">From $85</div>
+    </div>
+
+    <!-- BRAIDS -->
+    <div class="pc js-reveal" style="transition-delay:.1s">
+      <div class="pc-num">02</div>
+      <span class="pc-icon">🌀</span>
+      <div class="pc-name">Braids</div>
+      <div class="pc-items">
+        <div class="pc-item"><span class="pc-item-name">Small Parted Stitch</span><span class="pc-item-price">$90</span></div>
+        <div class="pc-item"><span class="pc-item-name">Large Parted Stitch</span><span class="pc-item-price">$80</span></div>
+        <div class="pc-item"><span class="pc-item-name">Regular Braids</span><span class="pc-item-price">$75</span></div>
+        <div class="pc-item"><span class="pc-item-name">Extensions</span><span class="pc-item-price">Ends only</span></div>
+      </div>
+      <div class="pc-range">$70–90</div>
+    </div>
+
+    <!-- 2 STRAND TWIST -->
+    <div class="pc js-reveal" style="transition-delay:.2s">
+      <div class="pc-num">03</div>
+      <span class="pc-icon">🔀</span>
+      <div class="pc-name">2 Strand Twist</div>
+      <div class="pc-items">
+        <div class="pc-item"><span class="pc-item-name">Natural Hair Two Strand</span><span class="pc-item-price">$85</span></div>
+        <div class="pc-item"><span class="pc-item-name">Faded Sides</span><span class="pc-item-price">$70</span></div>
+        <div class="pc-item"><span class="pc-item-name">Two Strand Extensions</span><span class="pc-item-price">$110</span></div>
+        <div class="pc-item"><span class="pc-item-name">Prices vary for size</span><span class="pc-item-price">✓</span></div>
+      </div>
+      <div class="pc-range">$85–110</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual js-reveal">
+    <div class="av-main">
+      <div class="av-center">
+        <span>RAW</span>
+      </div>
+      <div class="av-badge">
+        <div class="avb-num">3.3K</div>
+        <div class="avb-label">Followers</div>
+      </div>
+      <div class="av-bottom">
+        <h3>Yahiness, Your Stylist</h3>
+        <p>Raw Receipts Boutique · Anna, TX</p>
+      </div>
+    </div>
+    <div class="av-float">
+      <span class="avf-icon">✨</span>
+      <div>
+        <div class="avf-num">M–SAT</div>
+        <div class="avf-label">9AM – 6:30PM</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-content js-reveal-r">
+    <p class="eyebrow ey-gold">Your Stylist</p>
+    <h2 class="sec-title">Meet <em>Yahiness</em></h2>
+    <p class="about-text">Yahiness brings skill, passion and care to every single client. Specializing in protective styles — locs, braids, twists and crochet — she's built a loyal following of 3.3K because the work speaks for itself.</p>
+    <div class="about-quote">"Where beauty meets confidence." — Raw Receipts Boutique</div>
+    <p class="about-text">Based in Anna, TX and serving surrounding areas, Yahiness offers flexible booking — just inbox or text to lock in your appointment. Specials available.</p>
+    <div class="about-divider"></div>
+    <div class="about-list">
+      <div class="al-item"><div class="al-dot"></div>Locs, braids & protective styles</div>
+      <div class="al-item"><div class="al-dot"></div>Kids' styles welcome</div>
+      <div class="al-item"><div class="al-dot"></div>Loc crochet & repair services</div>
+      <div class="al-item"><div class="al-dot"></div>Thick hair specialist</div>
+      <div class="al-item"><div class="al-dot"></div>Serving Anna, TX & surrounding areas</div>
+      <div class="al-item"><div class="al-dot"></div>Inbox or text to book — simple & fast</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header js-reveal">
+    <p class="eyebrow ey-pink" style="justify-content:center;display:flex">Portfolio</p>
+    <h2 class="sec-title">The <span class="pink-em">Work</span></h2>
+  </div>
+  <div class="gallery-mosaic">
+    <div class="gm js-reveal"><div class="gm-inner gb1">💫</div><div class="gm-overlay"></div><div class="gm-label"><span>Locs</span><strong>Fresh retwist</strong></div></div>
+    <div class="gm js-reveal" style="transition-delay:.06s"><div class="gm-inner gb2">🌀</div><div class="gm-overlay"></div><div class="gm-label"><span>Braids</span><strong>Stitch braids</strong></div></div>
+    <div class="gm js-reveal" style="transition-delay:.12s"><div class="gm-inner gb3">🔀</div><div class="gm-overlay"></div><div class="gm-label"><span>2 Strand Twist</span><strong>Natural hair</strong></div></div>
+    <div class="gm js-reveal" style="transition-delay:.18s"><div class="gm-inner gb4">🪡</div><div class="gm-overlay"></div><div class="gm-label"><span>Crochet</span><strong>Loc crochet</strong></div></div>
+    <div class="gm js-reveal" style="transition-delay:.09s"><div class="gm-inner gb5">✂️</div><div class="gm-overlay"></div><div class="gm-label"><span>Repair</span><strong>7.5hr repair</strong></div></div>
+    <div class="gm js-reveal" style="transition-delay:.15s"><div class="gm-inner gb6">👧</div><div class="gm-overlay"></div><div class="gm-label"><span>Kids</span><strong>Children's styles</strong></div></div>
+    <div class="gm js-reveal" style="transition-delay:.21s"><div class="gm-inner gb7">💆</div><div class="gm-overlay"></div><div class="gm-label"><span>Thick hair</span><strong>Specialist</strong></div></div>
+    <div class="gm js-reveal" style="transition-delay:.27s"><div class="gm-inner gb8">✨</div><div class="gm-overlay"></div><div class="gm-label"><span>Finished</span><strong>Confidence delivered</strong></div></div>
+  </div>
+</section>
+
+<!-- SCHEDULE / BOOK -->
+<section class="schedule" id="book">
+  <div class="sched-content js-reveal">
+    <p class="eyebrow ey-gold">Hours & Booking</p>
+    <h2 class="sec-title">Ready to <em>Book?</em></h2>
+    <p class="sched-text">Inbox or text to lock in your appointment. Specials available. Based in Anna, TX — serving surrounding areas.</p>
+    <div class="sched-ctas">
+      <a href="sms:+14697908745" class="sched-cta">
+        <span class="sc-icon">💬</span>
+        <div><div class="sc-label">Text to Book</div><div class="sc-val">469-790-8745</div></div>
+      </a>
+      <a href="tel:+14697908745" class="sched-cta">
+        <span class="sc-icon">📞</span>
+        <div><div class="sc-label">Call</div><div class="sc-val">469-790-8745</div></div>
+      </a>
+      <a href="https://www.instagram.com/yahinesssoraw777" target="_blank" class="sched-cta">
+        <span class="sc-icon">📸</span>
+        <div><div class="sc-label">Instagram DM</div><div class="sc-val">@yahinesssoraw777</div></div>
+      </a>
+      <a href="https://www.facebook.com/yahiness.so.raww" target="_blank" class="sched-cta">
+        <span class="sc-icon">📘</span>
+        <div><div class="sc-label">Facebook</div><div class="sc-val">Yahiness So Raww</div></div>
+      </a>
+    </div>
+  </div>
+  <div class="js-reveal-r">
+    <div class="sched-table">
+      <div class="st-header">
+        <h3>Hours of Operation</h3>
+        <p>Anna, TX · Walk-ins by availability</p>
+      </div>
+      <div class="st-rows">
+        <div class="st-row"><span class="st-day">Monday</span><span class="st-hours">9:00AM – 6:30PM</span></div>
+        <div class="st-row"><span class="st-day">Tuesday</span><span class="st-hours">9:00AM – 6:30PM</span></div>
+        <div class="st-row"><span class="st-day">Wednesday</span><span class="st-hours">9:00AM – 6:30PM</span></div>
+        <div class="st-row"><span class="st-day">Thursday</span><span class="st-hours">9:00AM – 6:30PM</span></div>
+        <div class="st-row"><span class="st-day">Friday</span><span class="st-hours">9:00AM – 6:30PM</span></div>
+        <div class="st-row"><span class="st-day">Saturday</span><span class="st-hours">9:00AM – 6:30PM</span></div>
+        <div class="st-row"><span class="st-day">Sunday</span><span class="closed">Closed</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="test-header js-reveal">
+    <p class="eyebrow ey-pink" style="justify-content:center;display:flex">Client Love</p>
+    <h2 class="sec-title">What <span class="pink-em">They Say</span></h2>
+  </div>
+  <div class="test-grid">
+    <div class="tc js-reveal">
+      <div class="tc-quote">"</div>
+      <p class="tc-text">"Yahiness did my locs and I couldn't believe the results. Clean parts, every loc perfectly done. The studio has such a great vibe and she makes you feel so comfortable throughout."</p>
+      <div class="tc-line"></div>
+      <div class="tc-name">Satisfied Client</div>
+      <div class="tc-role">Locs · Anna, TX</div>
+    </div>
+    <div class="tc js-reveal" style="transition-delay:.15s">
+      <div class="tc-quote">"</div>
+      <p class="tc-text">"Best braids I've ever had — and I've been to a lot of stylists. She really takes her time and cares about the result. My stitch braids lasted so long and looked amazing every day."</p>
+      <div class="tc-line"></div>
+      <div class="tc-name">Returning Client</div>
+      <div class="tc-role">Stitch Braids · Surrounding Area</div>
+    </div>
+    <div class="tc js-reveal" style="transition-delay:.3s">
+      <div class="tc-quote">"</div>
+      <p class="tc-text">"Brought my daughter and she did such an incredible job. Patient, gentle and the style was absolutely gorgeous. We'll definitely be coming back — Yahiness is the real deal!"</p>
+      <div class="tc-line"></div>
+      <div class="tc-name">Happy Mom</div>
+      <div class="tc-role">Kids' Braids · Anna, TX</div>
+    </div>
+  </div>
+  <div class="follower-strip js-reveal">
+    <div class="fs-num">3.3K</div>
+    <div class="fs-sep"></div>
+    <div class="fs-text">
+      <div class="fs-label">Facebook Followers</div>
+      <div class="fs-tagline">"Where Beauty Meets Confidence"</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="js-reveal">
+    <p class="eyebrow ey-gold">Get In Touch</p>
+    <h2 class="sec-title">Book Your <em>Appointment</em></h2>
+    <p class="contact-text">Text, call or DM to book your slot. Specials available — ask when you reach out. Anna, TX and surrounding areas.</p>
+    <div class="contact-cards">
+      <a href="sms:+14697908745" class="cc">
+        <div class="cc-icon">💬</div>
+        <div><div class="cc-lbl">Text to Book</div><div class="cc-val">469-790-8745</div></div>
+      </a>
+      <a href="tel:+14697908745" class="cc">
+        <div class="cc-icon">📞</div>
+        <div><div class="cc-lbl">Phone</div><div class="cc-val">469-790-8745</div></div>
+      </a>
+      <a href="https://www.instagram.com/yahinesssoraw777" target="_blank" class="cc">
+        <div class="cc-icon">📸</div>
+        <div><div class="cc-lbl">Instagram</div><div class="cc-val">@yahinesssoraw777</div></div>
+      </a>
+      <a href="https://tiktok.com/@Yahiness.N" target="_blank" class="cc">
+        <div class="cc-icon">🎵</div>
+        <div><div class="cc-lbl">TikTok</div><div class="cc-val">@Yahiness.N</div></div>
+      </a>
+      <div class="cc" style="cursor:default">
+        <div class="cc-icon">📍</div>
+        <div><div class="cc-lbl">Location</div><div class="cc-val">Anna, TX · Serving surrounding areas</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-right js-reveal-r">
+    <div class="map-frame">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d50000!2d-96.5500!3d33.3500!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864c3a0c17b5b9e3%3A0x1!2sAnna%2C%20TX!5e0!3m2!1sen!2sus!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <a href="https://maps.google.com/?q=Anna+TX" target="_blank" class="map-btn">📍 Anna, TX — Get Directions</a>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <h2>Ready For Your <em>Glow Up?</em></h2>
+  <p>Text or DM Yahiness to lock in your appointment. Specials available. Mon–Sat · 9AM–6:30PM · Anna, TX.</p>
+  <a href="sms:+14697908745" class="btn-gold">✨ Text to Book — 469-790-8745</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-shimmer"></div>
+  <div class="footer-top">
+    <div class="footer-logo-wrap">
+      <span class="footer-raw">Raw Receipts</span>
+      <span class="footer-receipts">Boutique</span>
+      <p class="footer-tagline">"Where Beauty Meets Confidence" — Yahiness, your stylist in Anna, TX.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Locs — From $85</a></li>
+        <li><a href="#services">Braids — $70–90</a></li>
+        <li><a href="#services">2 Strand Twist — $85–110</a></li>
+        <li><a href="#services">Loc Crochet</a></li>
+        <li><a href="#services">Kids' Styles</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="tel:+14697908745">469-790-8745</a></li>
+        <li><a href="https://www.instagram.com/yahinesssoraw777" target="_blank">@yahinesssoraw777</a></li>
+        <li><a href="https://tiktok.com/@Yahiness.N" target="_blank">TikTok: @Yahiness.N</a></li>
+        <li><a href="https://www.facebook.com/yahiness.so.raww" target="_blank">Facebook</a></li>
+        <li><a>Anna, TX · M–SAT 9AM–6:30PM</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Raw Receipts Boutique · Yahiness · Anna, TX</span>
+    <span>✦ Where Beauty Meets Confidence ✦</span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  document.getElementById('hamburger').addEventListener('click', () => nav.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 50 ? '0 4px 40px rgba(200,168,74,0.1)' : 'none';
+  });
+
+  // Pure JS reveal
+  document.querySelectorAll('.js-reveal, .js-reveal-r').forEach(el => {
+    const isR = el.classList.contains('js-reveal-r');
+    el.style.opacity = '0';
+    el.style.transform = isR ? 'translateX(30px)' : 'translateY(28px)';
+    el.style.transition = 'opacity 0.85s cubic-bezier(0.16,1,0.3,1), transform 0.85s cubic-bezier(0.16,1,0.3,1)';
+  });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translate(0,0)';
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+  document.querySelectorAll('.js-reveal, .js-reveal-r').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

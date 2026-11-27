@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rydnik Mobile Detailing Excellence – Luxury Car Detailing At Your Convenience</title>
+<link href="https://fonts.googleapis.com/css2?family=Neue+Haas+Grotesk+Display+Pro:wght@400;500;700&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:   #060608;
+    --dark:    #0C0C10;
+    --card:    #141418;
+    --silver:  #C8C8D0;
+    --silver-l:#E8E8F0;
+    --silver-d:rgba(200,200,208,0.08);
+    --chrome:  #A8A8B8;
+    --blue:    #2040C8;
+    --blue-l:  #4060E8;
+    --blue-d:  rgba(32,64,200,0.15);
+    --white:   #F0F0F8;
+    --grey:    #686878;
+    --mid:     #404050;
+    --border:  rgba(200,200,208,0.1);
+    --border-b:rgba(32,64,200,0.2);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 5rem;
+    background: rgba(6,6,8,0.9);
+    backdrop-filter: blur(30px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    display: flex; flex-direction: column;
+  }
+  .nav-logo .rydnik {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 900; letter-spacing: 0.12em;
+    color: var(--white); line-height: 1;
+  }
+  .nav-logo .rydnik span { color: var(--blue-l); }
+  .nav-logo .sub-nav {
+    font-size: 0.58rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--grey); margin-top: 0.1rem;
+  }
+
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--grey);
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--silver-l); }
+
+  .nav-cta {
+    background: var(--blue); color: white; text-decoration: none;
+    padding: 0.65rem 1.8rem;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover { background: var(--blue-l); transform: translateY(-1px); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 22px; height: 1px; background: var(--silver); display: block; transition: all 0.3s; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh; position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+    padding: 0 5rem 7rem;
+  }
+
+  /* Luxury gradient background */
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background: linear-gradient(135deg, #060608 0%, #0C1020 40%, #060608 100%);
+  }
+  .hero-bg-glow {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 70% 50% at 80% 40%, rgba(32,64,200,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 20% 70%, rgba(200,200,208,0.04) 0%, transparent 60%);
+  }
+
+  /* Diagonal rule lines */
+  .hero-lines {
+    position: absolute; inset: 0; z-index: 0; opacity: 0.025;
+    background-image: repeating-linear-gradient(
+      -45deg, transparent 0px, transparent 40px,
+      rgba(200,200,208,1) 40px, rgba(200,200,208,1) 41px
+    );
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-pre {
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    border: 1px solid var(--border-b);
+    background: rgba(32,64,200,0.06);
+    padding: 0.4rem 1.2rem;
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--blue-l); margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.6s 0.1s forwards;
+  }
+  .hero-pre::before { content: ''; width: 6px; height: 6px; background: var(--blue-l); border-radius: 50%; animation: blink 2s infinite; }
+
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(4rem, 11vw, 12rem);
+    font-weight: 900; line-height: 0.85;
+    letter-spacing: -0.01em; margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 1s 0.2s forwards;
+  }
+  .hero-title .line1 { display: block; color: var(--white); }
+  .hero-title .line2 {
+    display: block;
+    background: linear-gradient(90deg, var(--silver-l), var(--chrome), var(--silver));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-title .line3 {
+    display: block; color: transparent;
+    -webkit-text-stroke: 1px rgba(200,200,208,0.25);
+    font-size: 0.75em;
+  }
+
+  .hero-bottom {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 4rem; flex-wrap: wrap;
+  }
+  .hero-desc {
+    max-width: 500px;
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-tagline {
+    font-family: 'Barlow', sans-serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+    font-style: italic; font-weight: 300;
+    color: var(--silver); margin-bottom: 1rem; line-height: 1.4;
+  }
+  .hero-tagline strong { color: var(--white); font-weight: 600; font-style: normal; }
+  .hero-sub-text {
+    font-size: 0.88rem; color: var(--grey); line-height: 1.75; margin-bottom: 2rem;
+  }
+  .hero-tags {
+    display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2rem;
+  }
+  .htag {
+    padding: 0.3rem 0.8rem; border: 1px solid var(--border);
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.08em;
+    color: var(--grey); transition: all 0.3s;
+  }
+  .htag:hover { border-color: var(--silver); color: var(--silver-l); }
+  .hero-ctas {
+    display: flex; gap: 0.8rem; flex-wrap: wrap;
+  }
+  .btn-white {
+    background: var(--white); color: var(--black);
+    text-decoration: none; padding: 1rem 2.2rem;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .btn-white:hover { background: var(--silver-l); transform: translateY(-2px); }
+  .btn-glass {
+    border: 1px solid var(--border); color: var(--silver);
+    text-decoration: none; padding: 0.95rem 2.2rem;
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+    transition: all 0.3s; background: rgba(255,255,255,0.03);
+  }
+  .btn-glass:hover { border-color: var(--silver); color: var(--silver-l); }
+
+  .hero-stat-block {
+    display: flex; flex-direction: column; gap: 1.5rem;
+    opacity: 0; animation: fadeIn 1s 0.6s forwards;
+  }
+  .hsb-item { text-align: right; }
+  .hsb-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3rem; font-weight: 900; line-height: 1; color: var(--white);
+    letter-spacing: -0.02em;
+  }
+  .hsb-num span { color: var(--blue-l); }
+  .hsb-label { font-size: 0.62rem; font-weight: 500; color: var(--grey); letter-spacing: 0.18em; text-transform: uppercase; margin-top: 0.1rem; }
+  .hsb-divider { width: 40px; height: 1px; background: var(--border); margin-left: auto; }
+
+  /* ── TICKER ── */
+  .ticker { overflow: hidden; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 0.9rem 0; background: var(--dark); }
+  .ticker-track { display: flex; animation: marquee 28s linear infinite; white-space: nowrap; }
+  .ti { padding: 0 2.5rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--mid); }
+  .ts { color: var(--blue-l); padding: 0 0.5rem; opacity: 0.6; }
+
+  /* ── SERVICES ── */
+  .services {
+    padding: 10rem 5rem; background: var(--black);
+    position: relative; z-index: 1;
+  }
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 5rem;
+  }
+  .sec-eye {
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--blue-l); display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem;
+  }
+  .sec-eye::before { content: ''; width: 16px; height: 1px; background: var(--blue-l); }
+  .sec-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 5.5rem);
+    font-weight: 900; line-height: 0.9; letter-spacing: -0.01em;
+  }
+  .sec-title em { color: var(--silver); font-style: italic; font-family: 'Barlow', sans-serif; font-weight: 300; }
+  .book-link {
+    color: var(--chrome); text-decoration: none; font-size: 0.72rem;
+    font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;
+    border-bottom: 1px solid var(--border); padding-bottom: 0.2rem;
+    transition: all 0.3s;
+  }
+  .book-link:hover { color: var(--silver-l); border-color: var(--silver); }
+
+  .svc-list { max-width: 1200px; margin: 0 auto; }
+  .svc-row {
+    display: grid; grid-template-columns: 80px 1fr auto auto;
+    align-items: center; gap: 2.5rem;
+    padding: 2.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+    transition: background 0.3s, padding 0.3s;
+    cursor: default;
+  }
+  .svc-row:first-child { border-top: 1px solid rgba(255,255,255,0.04); }
+  .svc-row:hover { background: rgba(255,255,255,0.02); padding-left: 1.5rem; padding-right: 1.5rem; margin: 0 -1.5rem; }
+  .svc-row:hover .sr-icon { transform: scale(1.1); }
+  .sr-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.1rem; font-weight: 900; color: var(--mid);
+    letter-spacing: 0.12em; transition: color 0.3s;
+  }
+  .svc-row:hover .sr-num { color: var(--blue-l); }
+  .sr-body { }
+  .sr-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--white);
+    letter-spacing: 0.03em; margin-bottom: 0.3rem;
+    transition: color 0.3s;
+  }
+  .svc-row:hover .sr-name { color: var(--silver-l); }
+  .sr-desc { font-size: 0.82rem; color: var(--grey); line-height: 1.6; max-width: 500px; }
+  .sr-icon { font-size: 1.8rem; transition: transform 0.4s; }
+  .sr-tag {
+    padding: 0.3rem 0.9rem; border: 1px solid var(--border);
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em;
+    color: var(--grey); white-space: nowrap;
+    transition: all 0.3s;
+  }
+  .svc-row:hover .sr-tag { border-color: var(--blue-l); color: var(--blue-l); }
+
+  /* ── GALLERY ── */
+  .gallery {
+    background: var(--dark); padding: 10rem 5rem;
+    border-top: 1px solid var(--border);
+    position: relative; z-index: 1;
+  }
+  .gallery-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: end; margin-bottom: 5rem;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 260px 260px;
+    gap: 4px; max-width: 1400px; margin: 0 auto;
+  }
+  .gc {
+    position: relative; overflow: hidden; background: var(--card);
+    border: 1px solid rgba(255,255,255,0.03); cursor: pointer;
+  }
+  .gc:nth-child(1) { grid-column: 1/3; }
+  .gc:nth-child(5) { grid-column: 3/5; }
+  .gc-inner { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 4rem; transition: transform 0.6s ease; }
+  .gc:hover .gc-inner { transform: scale(1.07); }
+  .gc-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(6,6,8,0.9) 0%, rgba(6,6,8,0.1) 50%, transparent 100%); opacity: 0; transition: opacity 0.4s; }
+  .gc:hover .gc-overlay { opacity: 1; }
+  .gc-label {
+    position: absolute; bottom: 1.2rem; left: 1.5rem; right: 1.5rem; z-index: 1;
+    transform: translateY(12px); opacity: 0; transition: all 0.4s;
+  }
+  .gc:hover .gc-label { transform: translateY(0); opacity: 1; }
+  .gc-label span { display: block; font-size: 0.58rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blue-l); margin-bottom: 0.2rem; }
+  .gc-label strong { font-family: 'Barlow Condensed', sans-serif; font-size: 1.3rem; font-weight: 700; letter-spacing: 0.05em; }
+
+  .gb1 { background: linear-gradient(145deg, #181820, #0C0C14); }
+  .gb2 { background: linear-gradient(145deg, #101020, #080810); }
+  .gb3 { background: linear-gradient(145deg, #141420, #0C0C18); }
+  .gb4 { background: linear-gradient(145deg, #181818, #0E0E0E); }
+  .gb5 { background: linear-gradient(145deg, #101820, #080C14); }
+  .gb6 { background: linear-gradient(145deg, #141820, #0C1018); }
+  .gb7 { background: linear-gradient(145deg, #181820, #101018); }
+  .gb8 { background: linear-gradient(145deg, #101420, #080C18); }
+
+  /* ── ABOUT / PHILOSOPHY ── */
+  .about {
+    padding: 10rem 5rem; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 8rem;
+    align-items: center; max-width: 1400px; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+  .about-left { }
+  .big-quote {
+    font-family: 'Barlow', sans-serif;
+    font-size: clamp(2rem, 4.5vw, 4rem);
+    font-weight: 300; font-style: italic;
+    line-height: 1.2; color: var(--white); margin-bottom: 2rem;
+  }
+  .big-quote strong { color: var(--silver-l); font-weight: 600; font-style: normal; }
+  .about-text { font-size: 0.9rem; color: var(--grey); line-height: 1.95; margin-bottom: 1rem; }
+  .about-divider { width: 40px; height: 1px; background: var(--blue-l); opacity: 0.5; margin: 1.8rem 0; }
+  .about-lang {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.75rem; color: var(--grey); font-weight: 500; letter-spacing: 0.06em;
+  }
+  .lang-badge {
+    padding: 0.25rem 0.7rem; border: 1px solid var(--border);
+    font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+    color: var(--chrome); background: rgba(255,255,255,0.03);
+  }
+
+  .about-right { position: relative; }
+  .ar-main {
+    background: var(--card); border: 1px solid var(--border);
+    aspect-ratio: 4/5; position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+  }
+  .ar-main::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--blue-l), var(--silver), transparent);
+  }
+  .ar-bg-text {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 6rem; font-weight: 900;
+    color: rgba(200,200,208,0.03); line-height: 0.9; letter-spacing: 0.08em;
+    user-select: none; text-align: center;
+  }
+  .ar-bottom {
+    position: relative; z-index: 1; padding: 2.5rem;
+    background: linear-gradient(to top, rgba(6,6,8,0.98), transparent);
+    width: 100%;
+  }
+  .ar-bottom h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem; font-weight: 900; letter-spacing: 0.08em; color: var(--white); margin-bottom: 0.2rem;
+  }
+  .ar-bottom p { font-size: 0.72rem; color: var(--grey); letter-spacing: 0.15em; text-transform: uppercase; }
+
+  .ar-float {
+    position: absolute; top: -1.5rem; right: -1.5rem;
+    background: var(--blue); padding: 1.5rem;
+    text-align: center; width: 130px;
+  }
+  .arf-icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+  .arf-label { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.7); }
+
+  .ar-vehicles {
+    margin-top: 1.2rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+  }
+  .arv {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 0.7rem 0.9rem;
+    font-size: 0.75rem; font-weight: 600; color: var(--chrome);
+    letter-spacing: 0.04em; display: flex; align-items: center; gap: 0.5rem;
+    transition: border-color 0.3s;
+  }
+  .arv:hover { border-color: var(--silver); color: var(--silver-l); }
+  .arv::before { content: '🏎️'; font-size: 0.9rem; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials {
+    background: var(--dark); padding: 10rem 5rem;
+    border-top: 1px solid var(--border);
+    position: relative; z-index: 1;
+  }
+  .test-header { text-align: center; margin-bottom: 5rem; }
+  .test-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: rgba(255,255,255,0.03);
+    max-width: 1200px; margin: 0 auto;
+  }
+  .tc {
+    background: var(--dark); padding: 3rem;
+    transition: background 0.3s;
+  }
+  .tc:hover { background: var(--card); }
+  .tc-mark {
+    font-size: 3rem; color: var(--blue-l); opacity: 0.3;
+    line-height: 0.5; margin-bottom: 1.5rem;
+    font-family: 'Barlow Condensed', sans-serif; font-weight: 900;
+  }
+  .tc-text {
+    font-size: 0.9rem; font-style: italic; line-height: 1.8;
+    color: rgba(240,240,248,0.6); margin-bottom: 1.8rem;
+  }
+  .tc-vehicle {
+    display: inline-block; padding: 0.25rem 0.7rem; border: 1px solid var(--border-b);
+    background: var(--blue-d);
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--blue-l); margin-bottom: 1rem;
+  }
+  .tc-line { width: 20px; height: 1px; background: var(--blue); opacity: 0.5; margin-bottom: 1rem; }
+  .tc-name { font-size: 0.82rem; font-weight: 700; color: var(--silver); }
+  .tc-role { font-size: 0.72rem; color: var(--mid); margin-top: 0.2rem; }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 10rem 5rem; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 7rem;
+    max-width: 1400px; margin: 0 auto;
+    align-items: start; position: relative; z-index: 1;
+  }
+  .contact-left .sec-title { margin-bottom: 2rem; }
+  .contact-text { font-size: 0.9rem; color: var(--grey); line-height: 1.85; margin-bottom: 2rem; }
+  .contact-lang {
+    background: var(--blue-d); border: 1px solid var(--border-b);
+    padding: 1rem 1.5rem; margin-bottom: 2rem;
+    font-size: 0.82rem; color: var(--silver); font-weight: 500;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .contact-lang::before { content: '🌐'; }
+  .contact-cards { display: flex; flex-direction: column; gap: 0.6rem; }
+  .cc {
+    display: flex; align-items: center; gap: 1.2rem;
+    border: 1px solid var(--border); padding: 1.2rem 1.5rem;
+    background: rgba(255,255,255,0.02); text-decoration: none; color: var(--white);
+    transition: all 0.3s;
+  }
+  .cc:hover { border-color: var(--blue-l); background: var(--blue-d); transform: translateX(6px); }
+  .cc-icon { width: 42px; height: 42px; min-width: 42px; background: var(--blue-d); border: 1px solid var(--border-b); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+  .cc-lbl { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--blue-l); margin-bottom: 0.2rem; }
+  .cc-val { font-size: 0.88rem; font-weight: 500; }
+
+  .contact-right { }
+  .service-area {
+    background: var(--card); border: 1px solid var(--border); padding: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  .sa-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.2rem; font-weight: 900; letter-spacing: 0.1em;
+    color: var(--white); margin-bottom: 0.5rem;
+  }
+  .sa-sub { font-size: 0.78rem; color: var(--grey); margin-bottom: 1.5rem; }
+  .sa-features { display: flex; flex-direction: column; gap: 0.7rem; }
+  .sa-feat {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.82rem; font-weight: 500; color: var(--chrome);
+  }
+  .sa-feat::before { content: '✓'; color: var(--blue-l); font-weight: 800; flex-shrink: 0; }
+
+  .cta-card {
+    background: var(--blue); padding: 2.5rem; text-align: center;
+  }
+  .cta-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem; font-weight: 900; letter-spacing: 0.06em; color: white; margin-bottom: 0.5rem;
+  }
+  .cta-card p { color: rgba(255,255,255,0.7); font-size: 0.85rem; margin-bottom: 1.5rem; line-height: 1.6; }
+  .cta-card a {
+    display: inline-block; background: white; color: var(--blue);
+    text-decoration: none; padding: 0.9rem 2rem;
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    transition: all 0.3s;
+  }
+  .cta-card a:hover { background: var(--black); color: white; }
+
+  /* ── CTA FINAL ── */
+  .cta-final {
+    background: var(--black); padding: 10rem 5rem; text-align: center;
+    border-top: 1px solid var(--border); position: relative; z-index: 1; overflow: hidden;
+  }
+  .cta-final::before {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(32,64,200,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-final .big-tagline {
+    font-family: 'Barlow', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem); font-weight: 300; font-style: italic;
+    color: var(--silver); margin-bottom: 0.5rem; position: relative; z-index: 1;
+  }
+  .cta-final h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 9rem); font-weight: 900; letter-spacing: -0.01em;
+    color: var(--white); margin-bottom: 2rem; position: relative; z-index: 1; line-height: 0.9;
+  }
+  .cta-final h2 span {
+    background: linear-gradient(90deg, var(--blue-l), var(--silver));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .cta-final p { color: var(--grey); font-size: 1rem; line-height: 1.75; margin-bottom: 2.5rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .cta-final .btn-white { display: inline-block; font-size: 0.9rem; padding: 1.2rem 3rem; }
+
+  /* ── FOOTER ── */
+  footer { background: #040406; border-top: 1px solid var(--border); padding: 5rem 5rem 2.5rem; position: relative; z-index: 1; }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 5rem;
+    padding-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,0.04); margin-bottom: 2.5rem;
+  }
+  .footer-brand { }
+  .footer-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem; font-weight: 900; letter-spacing: 0.1em;
+    color: var(--white); display: block; margin-bottom: 0.3rem;
+  }
+  .footer-name span { color: var(--blue-l); }
+  .footer-sub { font-size: 0.62rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--mid); margin-bottom: 1rem; display: block; }
+  .footer-tagline { font-size: 0.85rem; color: rgba(240,240,248,0.25); line-height: 1.8; max-width: 260px; font-style: italic; }
+  .footer-col h4 { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; color: var(--blue-l); margin-bottom: 1.3rem; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 0.7rem; }
+  .footer-col a { color: rgba(240,240,248,0.3); text-decoration: none; font-size: 0.84rem; transition: color 0.3s; }
+  .footer-col a:hover { color: rgba(240,240,248,0.75); }
+  .footer-bottom { display: flex; justify-content: space-between; color: rgba(240,240,248,0.12); font-size: 0.72rem; }
+
+  /* ── ANIMS ── */
+  @keyframes fadeUp  { from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)} }
+  @keyframes fadeIn  { from{opacity:0}to{opacity:1} }
+  @keyframes marquee { from{transform:translateX(0)}to{transform:translateX(-50%)} }
+  @keyframes blink   { 0%,100%{opacity:1}50%{opacity:0.2} }
+
+  /* ── MOBILE ── */
+  @media(max-width:900px){
+    nav{padding:1rem 1.5rem;}
+    .nav-links,.nav-cta{display:none;}
+    .hamburger{display:flex;}
+    nav.open .nav-links{
+      display:flex;flex-direction:column;
+      position:fixed;inset:0;top:65px;
+      background:var(--black);
+      padding:3rem 2rem;align-items:center;justify-content:center;
+      gap:1.5rem;z-index:99;
+    }
+    .hero{padding:7rem 1.8rem 4rem;align-items:flex-start;}
+    .hero-bottom{flex-direction:column;gap:2rem;}
+    .hero-stat-block{flex-direction:row;gap:2rem;}
+    .hsb-item{text-align:left;}
+    .hsb-divider{margin-left:0;}
+    .services{padding:5rem 1.5rem;}
+    .services-header{flex-direction:column;gap:1rem;align-items:flex-start;}
+    .svc-row{grid-template-columns:60px 1fr;gap:1rem;}
+    .sr-icon,.sr-tag{display:none;}
+    .gallery{padding:5rem 1.5rem;}
+    .gallery-header{grid-template-columns:1fr;}
+    .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}
+    .gc:nth-child(1),.gc:nth-child(5){grid-column:auto;}
+    .gc{min-height:180px;}
+    .about{grid-template-columns:1fr;padding:5rem 1.5rem;gap:3rem;}
+    .ar-float{top:-1rem;right:0;width:100px;padding:1rem;}
+    .testimonials{padding:5rem 1.5rem;}
+    .test-grid{grid-template-columns:1fr;}
+    .contact{grid-template-columns:1fr;padding:5rem 1.5rem;gap:3rem;}
+    .cta-final{padding:6rem 1.5rem;}
+    footer{padding:3rem 1.5rem 2rem;}
+    .footer-top{grid-template-columns:1fr;gap:2.5rem;}
+    .footer-bottom{flex-direction:column;gap:0.5rem;}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo">
+    <span class="rydnik">RYDNIK <span>MDE</span></span>
+    <span class="sub-nav">Mobile Detailing Excellence</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:rydnikmobiledetailing@gmail.com" class="nav-cta">Book Now</a>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-glow"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-pre">Mobile Detailing · At Your Location · English & Spanish</div>
+    <h1 class="hero-title">
+      <span class="line1">RYDNIK</span>
+      <span class="line2">MOBILE</span>
+      <span class="line3">DETAILING</span>
+    </h1>
+    <div class="hero-bottom">
+      <div class="hero-desc">
+        <p class="hero-tagline"><em>Dirty in.</em> <strong>Dreamy out.</strong></p>
+        <p class="hero-sub-text">Luxury car detailing at your convenience. Interior · Exterior · Deep Clean. Fast, reliable and premium results every time — delivered directly to your location.</p>
+        <div class="hero-tags">
+          <span class="htag">🚗 Interior Detail</span>
+          <span class="htag">✨ Exterior Wash</span>
+          <span class="htag">💧 Deep Clean</span>
+          <span class="htag">📍 We Come To You</span>
+          <span class="htag">🌐 English · Spanish</span>
+        </div>
+        <div class="hero-ctas">
+          <a href="mailto:rydnikmobiledetailing@gmail.com" class="btn-white">Book Your Detail</a>
+          <a href="#services" class="btn-glass">View Services →</a>
+        </div>
+      </div>
+      <div class="hero-stat-block">
+        <div class="hsb-item">
+          <div class="hsb-num">100<span>%</span></div>
+          <div class="hsb-label">Mobile Service</div>
+        </div>
+        <div class="hsb-divider"></div>
+        <div class="hsb-item">
+          <div class="hsb-num">3<span>×</span></div>
+          <div class="hsb-label">Core Services</div>
+        </div>
+        <div class="hsb-divider"></div>
+        <div class="hsb-item">
+          <div class="hsb-num">2<span>lang</span></div>
+          <div class="hsb-label">EN · ES</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ti">Rydnik Mobile Detailing</span><span class="ts">◆</span>
+    <span class="ti">Interior Detail</span><span class="ts">◆</span>
+    <span class="ti">Exterior Wash</span><span class="ts">◆</span>
+    <span class="ti">Deep Clean</span><span class="ts">◆</span>
+    <span class="ti">We Come To You</span><span class="ts">◆</span>
+    <span class="ti">Luxury Results</span><span class="ts">◆</span>
+    <span class="ti">Porsche · GMC · Cadillac · Ford</span><span class="ts">◆</span>
+    <span class="ti">English · Español</span><span class="ts">◆</span>
+    <span class="ti">Rydnik Mobile Detailing</span><span class="ts">◆</span>
+    <span class="ti">Interior Detail</span><span class="ts">◆</span>
+    <span class="ti">Exterior Wash</span><span class="ts">◆</span>
+    <span class="ti">Deep Clean</span><span class="ts">◆</span>
+    <span class="ti">We Come To You</span><span class="ts">◆</span>
+    <span class="ti">Luxury Results</span><span class="ts">◆</span>
+    <span class="ti">Porsche · GMC · Cadillac · Ford</span><span class="ts">◆</span>
+    <span class="ti">English · Español</span><span class="ts">◆</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header js-reveal">
+    <div>
+      <p class="sec-eye">What We Offer</p>
+      <h2 class="sec-title">Our <em>Services</em></h2>
+    </div>
+    <a href="mailto:rydnikmobiledetailing@gmail.com" class="book-link">Book Now →</a>
+  </div>
+  <div class="svc-list">
+    <div class="svc-row js-reveal">
+      <div class="sr-num">01</div>
+      <div class="sr-body">
+        <div class="sr-name">Interior Detail</div>
+        <p class="sr-desc">Full interior blowout, vacuum, wipe-down of all surfaces, leather conditioning, dash & panels, console detail, door jambs and streak-free windows. Delivered to your driveway.</p>
+      </div>
+      <div class="sr-icon">🪑</div>
+      <div class="sr-tag">Interior</div>
+    </div>
+    <div class="svc-row js-reveal" style="transition-delay:.08s">
+      <div class="sr-num">02</div>
+      <div class="sr-body">
+        <div class="sr-name">Exterior Wash</div>
+        <p class="sr-desc">Hand wash, foam treatment, wheel & tire deep clean, hand dry for a flawless finish. Door jambs cleaned. Your car's exterior returned to showroom condition.</p>
+      </div>
+      <div class="sr-icon">🚿</div>
+      <div class="sr-tag">Exterior</div>
+    </div>
+    <div class="svc-row js-reveal" style="transition-delay:.16s">
+      <div class="sr-num">03</div>
+      <div class="sr-body">
+        <div class="sr-name">Deep Clean</div>
+        <p class="sr-desc">The complete Rydnik treatment — inside and out. Premium products, extra time, next-level attention to detail. For vehicles that deserve nothing less than excellence.</p>
+      </div>
+      <div class="sr-icon">💎</div>
+      <div class="sr-tag">Full Package</div>
+    </div>
+    <div class="svc-row js-reveal" style="transition-delay:.24s">
+      <div class="sr-num">04</div>
+      <div class="sr-body">
+        <div class="sr-name">Luxury Fleet & Premium Vehicles</div>
+        <p class="sr-desc">Specialists in luxury and high-performance vehicles — Porsche, Cadillac, GMC, Lincoln, Ford F-Series. We understand the care and products your vehicle demands.</p>
+      </div>
+      <div class="sr-icon">🏎️</div>
+      <div class="sr-tag">Premium</div>
+    </div>
+    <div class="svc-row js-reveal" style="transition-delay:.32s">
+      <div class="sr-num">05</div>
+      <div class="sr-body">
+        <div class="sr-name">Mobile — We Come To You</div>
+        <p class="sr-desc">No need to go anywhere. We bring our full setup to your home, office or any convenient location. Fast, reliable and disruption-free luxury detailing at your doorstep.</p>
+      </div>
+      <div class="sr-icon">📍</div>
+      <div class="sr-tag">Mobile</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header js-reveal">
+    <div>
+      <p class="sec-eye">Our Portfolio</p>
+      <h2 class="sec-title">The <em>Work</em></h2>
+    </div>
+    <div>
+      <p style="font-size:0.88rem;color:var(--grey);line-height:1.8;max-width:360px;">Every vehicle in our portfolio is a testament to the Rydnik standard — precision, care and results that speak for themselves.</p>
+    </div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gc js-reveal"><div class="gc-inner gb1">🏎️</div><div class="gc-overlay"></div><div class="gc-label"><span>Porsche 911</span><strong>Full Exterior Detail</strong></div></div>
+    <div class="gc js-reveal" style="transition-delay:.06s"><div class="gc-inner gb2">🪑</div><div class="gc-overlay"></div><div class="gc-label"><span>Interior</span><strong>Leather Conditioning</strong></div></div>
+    <div class="gc js-reveal" style="transition-delay:.12s"><div class="gc-inner gb3">🚿</div><div class="gc-overlay"></div><div class="gc-label"><span>Before & After</span><strong>Deep Clean</strong></div></div>
+    <div class="gc js-reveal" style="transition-delay:.18s"><div class="gc-inner gb4">⚙️</div><div class="gc-overlay"></div><div class="gc-label"><span>Wheels</span><strong>Rim & Tyre Detail</strong></div></div>
+    <div class="gc js-reveal" style="transition-delay:.09s"><div class="gc-inner gb5">🚗</div><div class="gc-overlay"></div><div class="gc-label"><span>GMC Sierra</span><strong>Full Detail Package</strong></div></div>
+    <div class="gc js-reveal" style="transition-delay:.15s"><div class="gc-inner gb6">💎</div><div class="gc-overlay"></div><div class="gc-label"><span>Cadillac Escalade</span><strong>Premium Interior</strong></div></div>
+    <div class="gc js-reveal" style="transition-delay:.21s"><div class="gc-inner gb7">🏔️</div><div class="gc-overlay"></div><div class="gc-label"><span>Ford F-150</span><strong>Exterior Wash</strong></div></div>
+    <div class="gc js-reveal" style="transition-delay:.27s"><div class="gc-inner gb8">✨</div><div class="gc-overlay"></div><div class="gc-label"><span>Lincoln</span><strong>Showroom Finish</strong></div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left js-reveal">
+    <p class="sec-eye">Our Philosophy</p>
+    <div class="big-quote">
+      "We make cars look<br><strong>brand new again.</strong>"
+    </div>
+    <p class="about-text">Rydnik Mobile Detailing Excellence was built on one principle: luxury car detailing at your convenience, with zero compromise on quality. Whether it's a Porsche 911 or a Ford F-150, every vehicle gets the same meticulous attention.</p>
+    <p class="about-text">We understand that your time is valuable — so we come to you. Our mobile setup means you get premium results without leaving your home or office.</p>
+    <div class="about-divider"></div>
+    <div class="about-lang">
+      <span>We serve in:</span>
+      <span class="lang-badge">🇬🇧 English</span>
+      <span class="lang-badge">🇪🇸 Español</span>
+    </div>
+  </div>
+  <div class="about-right js-reveal-r">
+    <div class="ar-main">
+      <div class="ar-bg-text">
+        <span>RYDNIK</span>
+        <span style="font-size:4rem">MDE</span>
+      </div>
+      <div class="ar-float">
+        <span class="arf-icon">💎</span>
+        <div class="arf-label">Premium<br>Results</div>
+      </div>
+      <div class="ar-bottom">
+        <h3>Rydnik Mobile Detailing</h3>
+        <p>Excellence at your convenience</p>
+      </div>
+    </div>
+    <div class="ar-vehicles">
+      <div class="arv">Porsche 911</div>
+      <div class="arv">Cadillac Escalade</div>
+      <div class="arv">GMC Sierra</div>
+      <div class="arv">Ford F-150</div>
+      <div class="arv">Lincoln</div>
+      <div class="arv">& More</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="reviews">
+  <div class="test-header js-reveal">
+    <p class="sec-eye" style="justify-content:center;display:flex">Client Experience</p>
+    <h2 class="sec-title" style="text-align:center">Premium <em>Results</em></h2>
+  </div>
+  <div class="test-grid">
+    <div class="tc js-reveal">
+      <div class="tc-mark">"</div>
+      <div class="tc-vehicle">Porsche 911</div>
+      <p class="tc-text">"I was honestly stunned. Rydnik came to my home, set up everything themselves and left my 911 looking like it just rolled off the showroom floor. The interior detail was extraordinary — every inch perfect."</p>
+      <div class="tc-line"></div>
+      <div class="tc-name">D. Hartman</div>
+      <div class="tc-role">Full Detail — Porsche 911</div>
+    </div>
+    <div class="tc js-reveal" style="transition-delay:.15s">
+      <div class="tc-mark">"</div>
+      <div class="tc-vehicle">Cadillac Escalade</div>
+      <p class="tc-text">"These guys are serious professionals. My Escalade had years of buildup and they made it look brand new in a few hours. The convenience of them coming to me made the whole thing effortless. Will use again."</p>
+      <div class="tc-line"></div>
+      <div class="tc-name">M. Rodriguez</div>
+      <div class="tc-role">Deep Clean — Cadillac Escalade</div>
+    </div>
+    <div class="tc js-reveal" style="transition-delay:.3s">
+      <div class="tc-mark">"</div>
+      <div class="tc-vehicle">Ford F-150</div>
+      <p class="tc-text">"Fast, reliable and the results are incredible. My truck was covered in mud and came out gleaming. I appreciated that they work in both English and Spanish — made communication so easy. Highly recommend."</p>
+      <div class="tc-line"></div>
+      <div class="tc-name">C. Torres</div>
+      <div class="tc-role">Exterior Wash — Ford F-150</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="js-reveal">
+    <p class="sec-eye">Get In Touch</p>
+    <h2 class="sec-title">Book Your <em>Detail</em></h2>
+    <p class="contact-text">Email us to book your luxury detail. We'll confirm your appointment, come to your location and deliver results you'll love.</p>
+    <div class="contact-lang">Available in English & Spanish — Disponible en inglés y español</div>
+    <div class="contact-cards">
+      <a href="mailto:rydnikmobiledetailing@gmail.com" class="cc">
+        <div class="cc-icon">📧</div>
+        <div><div class="cc-lbl">Email</div><div class="cc-val">rydnikmobiledetailing@gmail.com</div></div>
+      </a>
+      <a href="https://www.facebook.com/Raydnikmobiledetailing" target="_blank" class="cc">
+        <div class="cc-icon">📘</div>
+        <div><div class="cc-lbl">Facebook</div><div class="cc-val">Rydnik Mobile Detailing</div></div>
+      </a>
+      <div class="cc" style="cursor:default">
+        <div class="cc-icon">📍</div>
+        <div><div class="cc-lbl">Service Area</div><div class="cc-val">Mobile — We Come To You</div></div>
+      </div>
+      <div class="cc" style="cursor:default">
+        <div class="cc-icon">🌐</div>
+        <div><div class="cc-lbl">Languages</div><div class="cc-val">English · Español</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="js-reveal-r">
+    <div class="service-area">
+      <div class="sa-title">WHAT YOU GET</div>
+      <div class="sa-sub">Every booking includes:</div>
+      <div class="sa-features">
+        <div class="sa-feat">We come to your home, office or location</div>
+        <div class="sa-feat">Premium products for luxury vehicles</div>
+        <div class="sa-feat">Fast, reliable and punctual service</div>
+        <div class="sa-feat">Interior, exterior or full package</div>
+        <div class="sa-feat">English & Spanish communication</div>
+        <div class="sa-feat">Results guaranteed every time</div>
+      </div>
+    </div>
+    <div class="cta-card">
+      <h3>READY TO BOOK?</h3>
+      <p>Send us an email and we'll get your detail scheduled. Fast response, premium results.</p>
+      <a href="mailto:rydnikmobiledetailing@gmail.com">Email to Book Now →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <p class="big-tagline">Luxury car detailing at your convenience.</p>
+  <h2>DIRTY IN.<br><span>DREAMY OUT.</span></h2>
+  <p>We come to you. Interior · Exterior · Deep Clean. Premium results, every single time.</p>
+  <a href="mailto:rydnikmobiledetailing@gmail.com" class="btn-white">Book Your Detail Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <span class="footer-name">RYDNIK <span>MDE</span></span>
+      <span class="footer-sub">Mobile Detailing Excellence</span>
+      <p class="footer-tagline">"Dirty in. Dreamy out." — Luxury car detailing at your convenience.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Interior Detail</a></li>
+        <li><a href="#services">Exterior Wash</a></li>
+        <li><a href="#services">Deep Clean</a></li>
+        <li><a href="#services">Luxury & Premium Vehicles</a></li>
+        <li><a href="#services">Mobile — We Come To You</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:rydnikmobiledetailing@gmail.com">rydnikmobiledetailing@gmail.com</a></li>
+        <li><a href="https://www.facebook.com/Raydnikmobiledetailing" target="_blank">Facebook</a></li>
+        <li><a>English · Español</a></li>
+        <li><a>Mobile — Any Location</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Rydnik Mobile Detailing Excellence · Luxury Car Detailing At Your Convenience</span>
+    <span>◆ English · Español</span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  document.getElementById('hamburger').addEventListener('click', () => nav.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 50 ? '0 4px 50px rgba(32,64,200,0.12)' : 'none';
+  });
+
+  // Pure JS reveal
+  document.querySelectorAll('.js-reveal, .js-reveal-r').forEach(el => {
+    const isR = el.classList.contains('js-reveal-r');
+    el.style.opacity = '0';
+    el.style.transform = isR ? 'translateX(30px)' : 'translateY(28px)';
+    el.style.transition = 'opacity 0.9s cubic-bezier(0.16,1,0.3,1), transform 0.9s cubic-bezier(0.16,1,0.3,1)';
+  });
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translate(0,0)';
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
+
+  document.querySelectorAll('.js-reveal, .js-reveal-r').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

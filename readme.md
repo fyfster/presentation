@@ -14,6 +14,8 @@ Fiecare folder conține o prezentare web pentru un client diferit.
 | SpatiiJoaca   | Spații de Joacă din Lemn     | RO    | ⏳ Ofertă | facebook.com/spatiujoaca/ |
 | zamtastic     | Zam-Tastic Mobile Detailing  | EN    | ⏳ Ofertă | profile.php?id=100093798427728 |
 | rainbow       | Rainbow Centru Educațional   | RO    | ⏳ Ofertă | profile.php?id=100091372834741 |
+| rawReceipts   | Raw Receipts Boutique        | EN    | ⏳ Ofertă | facebook.com/yahiness.so.raww |
+| rydnikMDE     | Rydnik Mobile Detailing      | EN    | ⏳ Ofertă | facebook.com/Raydnikmobiledetailing |
 
 > **Notă:** Site-urile nu sunt complete — e nevoie de adăugat poze și texte reale de la client înainte de lansare.
 
@@ -63,6 +65,26 @@ Bună ziua, sunt Razvan! Am făcut un site de prezentare pentru afacerea dvs. ș
 ---
 
 Hey, I'm Razvan! I built a website presentation for Zam-Tastic and would love to show you how it looks. For now it only has general info from your Facebook page — if you're interested, we can talk about customizing it with your real details and pricing. Want me to send you the link?
+
+---
+
+### Raw Receipts Boutique
+
+> Trimite pe: https://www.facebook.com/yahiness.so.raww
+
+---
+
+Hey, I'm Razvan! I built a website presentation for Raw Receipts Boutique and would love to show you how it looks. For now it only has general info from your Facebook page — if you're interested, we can talk about customizing it with your real details and pricing. Want me to send you the link?
+
+---
+
+### Rydnik Mobile Detailing Excellence
+
+> Trimite pe: https://www.facebook.com/Raydnikmobiledetailing
+
+---
+
+Hey, I'm Razvan! I built a website presentation for Rydnik Mobile Detailing and would love to show you how it looks. For now it only has general info from your Facebook page — if you're interested, we can talk about customizing it with your real details and pricing. Want me to send you the link?
 
 ---
 
