@@ -35,5 +35,5 @@ export function startServer(port = 4173) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT ?? 4173);
   await startServer(port);
-  console.log(`PLIU rulează pe http://localhost:${port}`);
+  console.log(`CartonDesign rulează pe http://localhost:${port}`);
 }

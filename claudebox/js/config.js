@@ -5,8 +5,12 @@
  */
 
 export const site = {
-  /** Numele temporar al brandului. Apare în logo, titluri și texte. */
-  brandName: 'PLIU',
+  /**
+   * Numele brandului. Apare în logo, titluri și texte.
+   * În logo, o majusculă din interiorul numelui („CartonDesign”) separă cele două tonuri.
+   * Dacă îl schimbi, înlocuiește și „CartonDesign” din <title> și meta description în fișierele .html.
+   */
+  brandName: 'CartonDesign',
   /** Descriere scurtă folosită în subsol și în meta description. */
   tagline: 'Mobilier din carton pentru viața de zi cu zi.',
   /** Limba și moneda afișată. */
@@ -15,7 +19,7 @@ export const site = {
   /** Magazinul este demonstrativ: nu se pot plasa comenzi. */
   demoStore: true,
   /** Cheia folosită în localStorage pentru coș. Schimb-o dacă structura coșului se modifică. */
-  cartStorageKey: 'pliu-cos-v1',
+  cartStorageKey: 'cartondesign-cos-v1',
   /** Cantitatea maximă pentru o linie din coș. */
   maxQuantity: 20,
 };
@@ -35,6 +39,8 @@ export const contact = {
 /** Linkurile din antet. `href` relativ la rădăcina site-ului. */
 export const mainNav = [
   { label: 'Produse', href: 'index.html#produse' },
+  { label: 'Fotografii', href: 'index.html#fotografii' },
+  { label: 'Personalizare', href: 'index.html#personalizare' },
   { label: 'Cum se montează', href: 'index.html#montaj' },
   { label: 'Despre material', href: 'index.html#material' },
   { label: 'Întrebări', href: 'index.html#intrebari' },

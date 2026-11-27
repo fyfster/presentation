@@ -30,15 +30,25 @@ export function initLayout({ current = 'home' } = {}) {
   cart.subscribe(() => updateCartCount(true));
 }
 
-/** Înlocuiește numele temporar al brandului în titlu, meta și elementele marcate. */
+/** Numele scris direct în fișierele HTML (titlu, meta). */
+const HTML_BRAND = 'CartonDesign';
+
+/** Pune numele brandului din configurație în titlu, meta și elementele marcate. */
 function applyBrand() {
   const name = site.brandName;
   document.querySelectorAll('[data-brand]').forEach((el) => { el.textContent = name; });
-  if (name !== 'PLIU') {
-    document.title = document.title.replace(/PLIU/g, name);
+  if (name !== HTML_BRAND) {
+    document.title = document.title.split(HTML_BRAND).join(name);
     const meta = document.querySelector('meta[name="description"]');
-    meta?.setAttribute('content', (meta.getAttribute('content') ?? '').replace(/PLIU/g, name));
+    meta?.setAttribute('content', (meta.getAttribute('content') ?? '').split(HTML_BRAND).join(name));
   }
+}
+
+/** Logo tipografic: „CartonDesign” → „Carton” + „Design” în al doilea ton. */
+function logoWord() {
+  const [first, ...rest] = site.brandName.split(/(?=[A-ZĂÂÎȘȚ])/);
+  const second = rest.join('');
+  return `<span class="logo__word">${esc(first)}${second ? `<span class="logo__accent">${esc(second)}</span>` : ''}</span>`;
 }
 
 /** @param {string} current */
@@ -49,7 +59,7 @@ function headerHtml(current) {
   const cartCurrent = current === 'cart' ? ' aria-current="page"' : '';
   return `
     <div class="wrap site-header__inner">
-      <a class="logo" href="index.html"><span class="logo__word">${esc(site.brandName)}</span><span class="visually-hidden">, pagina principală</span></a>
+      <a class="logo" href="index.html">${logoWord()}<span class="visually-hidden">, pagina principală</span></a>
       <nav id="site-nav" class="site-nav" aria-label="Navigare principală" data-open="false">
         <ul class="site-nav__list">${links}</ul>
       </nav>
@@ -70,7 +80,7 @@ function bindMenu(header) {
   const toggle = /** @type {HTMLButtonElement | null} */ (header.querySelector('.menu-toggle'));
   const nav = /** @type {HTMLElement | null} */ (header.querySelector('.site-nav'));
   if (!toggle || !nav) return;
-  const mq = window.matchMedia('(max-width: 860px)');
+  const mq = window.matchMedia('(max-width: 1120px)');
 
   /** @param {boolean} open @param {boolean} [restoreFocus] */
   const setOpen = (open, restoreFocus = false) => {
@@ -109,7 +119,7 @@ function footerHtml() {
   return `
     <div class="wrap site-footer__grid">
       <div class="site-footer__brand">
-        <a class="logo logo--footer" href="index.html"><span class="logo__word">${esc(site.brandName)}</span><span class="visually-hidden">, pagina principală</span></a>
+        <a class="logo logo--footer" href="index.html">${logoWord()}<span class="visually-hidden">, pagina principală</span></a>
         <p>${esc(site.tagline)}</p>
         <p class="site-footer__demo">Magazin demonstrativ: ilustrațiile sunt de concept, iar prețurile și specificațiile sunt orientative. Comenzile nu sunt încă deschise.</p>
       </div>
@@ -125,7 +135,7 @@ function footerHtml() {
       <p>© ${new Date().getFullYear()} ${esc(site.brandName)}</p>
       <p>Ilustrații de concept · Date demonstrative</p>
     </div>
-    <p class="site-footer__wordmark" aria-hidden="true">${esc(site.brandName)}</p>`;
+    <p class="site-footer__wordmark" aria-hidden="true" style="--chars:${site.brandName.length}">${esc(site.brandName)}</p>`;
 }
 
 function contactHtml() {

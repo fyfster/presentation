@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "python3 -m http.server 3000",
     "build": "node scripts/build.mjs",
-    "lint": "eslint app.js config.js scripts tests",
+    "lint": "eslint app.js enhancements.js config.js scripts tests",
     "typecheck": "tsc --allowJs --checkJs --noEmit --target ES2022 --module ESNext --moduleResolution bundler --lib ES2022,DOM config.js",
     "test": "node --test tests/store.test.mjs"
   },

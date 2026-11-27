@@ -1,7 +1,7 @@
 // Verificări în browser (Chrome headless prin playwright-core).
 // Rulare: npm run check:browser -- [--out director-capturi]
 // Variabila CHROME_PATH poate indica alt executabil Chrome/Chromium.
-import { mkdir } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { chromium } from 'playwright-core';
 import { startServer } from './serve.mjs';
@@ -298,6 +298,97 @@ for (const [vpName, vp] of Object.entries(viewports)) {
   check((await q2.getAttribute('aria-expanded')) === 'true' && (await page.locator('#faq-2').isVisible()), 'acordeon: Enter deschide răspunsul');
   await page.keyboard.press('Space');
   check(!(await page.locator('#faq-2').isVisible()), 'acordeon: Space închide răspunsul');
+  await context.close();
+}
+
+// 6. Brandul, galeria de fotografii reale și previzualizarea imprimeului
+{
+  const context = await browser.newContext({ viewport: viewports.desktop });
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await page.goto(BASE + 'index.html', { waitUntil: 'networkidle' });
+  check((await page.title()).includes('CartonDesign'), 'titlul conține CartonDesign', await page.title());
+  check((await page.locator('.site-header .logo').textContent())?.includes('CartonDesign'), 'logo-ul afișează CartonDesign');
+  check(!(await page.evaluate(() => document.body.innerText.includes('PLIU'))), 'nu mai apare numele vechi PLIU');
+  const navFits = await page.evaluate(() => {
+    const nav = document.querySelector('.site-nav__list')?.getBoundingClientRect();
+    const cartLink = document.querySelector('.cart-link')?.getBoundingClientRect();
+    return !!nav && !!cartLink && nav.right <= cartLink.left;
+  });
+  check(navFits, 'antet desktop: cele 6 linkuri încap lângă coș');
+
+  // galeria: toate fotografiile se încarcă după derulare
+  await page.locator('#fotografii').scrollIntoViewIfNeeded();
+  for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, 500); await page.waitForTimeout(120); }
+  await page.waitForLoadState('networkidle');
+  const tiles = await page.locator('.photo-tile').count();
+  const loaded = await page.$$eval('.photo-tile img', (imgs) => imgs.filter((i) => i.complete && i.naturalWidth > 0).length);
+  check(tiles === 9 && loaded === 9, 'galeria: 9 fotografii încărcate', { tiles, loaded });
+  check((await page.locator('.print-areas polygon').count()) >= 5, 'galeria: zonele imprimabile sunt marcate');
+
+  // fereastra de mărire: deschidere, navigare cu săgeți, Escape, focus înapoi
+  await page.locator('.photo-tile__btn').nth(1).click();
+  const dialog = page.locator('dialog.lightbox');
+  check(await dialog.evaluate((d) => d.open), 'mărire: fereastra se deschide');
+  await page.waitForTimeout(300);
+  check(await dialog.locator('img').evaluate((i) => i.complete && i.naturalWidth > 0), 'mărire: imaginea mare se încarcă');
+  check((await dialog.locator('.lightbox__count').textContent()) === 'Fotografia 2 din 9', 'mărire: contor corect');
+  await page.keyboard.press('ArrowRight');
+  check((await dialog.locator('.lightbox__count').textContent()) === 'Fotografia 3 din 9', 'mărire: săgeata dreapta trece la următoarea');
+  await page.screenshot({ path: join(outDir, 'galerie-marire.png') });
+  await page.keyboard.press('Escape');
+  check(!(await dialog.evaluate((d) => d.open)), 'mărire: Escape închide fereastra');
+  const focusedTile = await page.evaluate(() => document.activeElement?.getAttribute('data-index'));
+  check(focusedTile === '2', 'mărire: focusul revine pe fotografia vizualizată', focusedTile);
+
+  // previzualizarea imprimeului: produse cu una sau mai multe suprafețe
+  await page.locator('#personalizare').scrollIntoViewIfNeeded();
+  const radio = (/** @type {string} */ name) => page.getByRole('radio', { name, exact: true });
+  const printOf = (/** @type {string} */ zone) => page.locator(`.tryon__print[data-zone="${zone}"]`);
+  check((await page.locator('[data-status]').textContent())?.includes('„Sigla ta”'), 'personalizare: pornește cu „Sigla ta” pe pupitru');
+  const t1 = await printOf('panou').evaluate((el) => getComputedStyle(el).transform);
+  check(t1.startsWith('matrix3d'), 'personalizare: imprimeul e așezat în perspectivă', t1.slice(0, 20));
+
+  await radio('Scaun').check();
+  check((await page.locator('input[name="suprafata"]').count()) === 3, 'personalizare: scaunul are 3 suprafețe');
+  await radio('Spătarul').check(); await radio('Peisaj').check();
+  await radio('Șezutul').check(); await radio('Model geometric').check();
+  await radio('Marginea șezutului').check(); await radio('Dungi').check();
+  const st = await page.locator('[data-status]').textContent();
+  check(/spătarul: „Peisaj”; șezutul: „Model geometric”; marginea șezutului: „Dungi”/.test(st ?? ''), 'personalizare: fiecare suprafață are imaginea ei', st);
+  const visible = await page.$$eval('.tryon__print', (els) => els.filter((e) => !e.classList.contains('is-hidden')).length);
+  check(visible === 3, 'personalizare: trei straturi vizibile pe scaun', visible);
+
+  await radio('Taburet').check();
+  const poly = page.locator('.tryon__zones polygon[data-zone="sezut"]');
+  const pb = await poly.boundingBox();
+  if (pb) await page.mouse.click(pb.x + pb.width * 0.5, pb.y + pb.height * 0.45);
+  check((await page.locator('input[name="suprafata"]:checked').getAttribute('value')) === 'sezut', 'personalizare: clic pe fotografie alege suprafața');
+  const sample = join(outDir, 'imagine-test.svg');
+  await writeFile(sample, '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200"><rect width="400" height="200" fill="#2D5DA8"/><circle cx="200" cy="100" r="70" fill="#F7C548"/></svg>');
+  await page.setInputFiles('#tryon-file', sample);
+  await page.waitForTimeout(200);
+  const bg = await printOf('sezut').locator('.tryon__design').evaluate((el) => el.style.backgroundImage);
+  check(bg.includes('blob:'), 'personalizare: imaginea încărcată se pune pe suprafața aleasă (blob:)', bg.slice(0, 30));
+  check(await radio('imagine-test.svg').isChecked(), 'personalizare: imaginea încărcată apare în listă, selectată');
+  check(await printOf('banda').evaluate((el) => !el.classList.contains('is-hidden')), 'personalizare: banda își păstrează imaginea separată');
+  await page.getByRole('button', { name: 'Aceeași imagine pe toate suprafețele' }).click();
+  const bandBg = await printOf('banda').locator('.tryon__design').evaluate((el) => el.style.backgroundImage);
+  check(bandBg.includes('blob:'), 'personalizare: „Aceeași imagine pe toate” copiază imaginea');
+  await page.locator('.tryon__stage').screenshot({ path: join(outDir, 'personalizare-incarcare.png') });
+  await page.getByRole('button', { name: 'Toate la original' }).click();
+  const hidden = await page.$$eval('.tryon__print', (els) => els.every((e) => e.classList.contains('is-hidden')));
+  check(hidden, 'personalizare: „Toate la original” arată fotografia neschimbată');
+  check(await page.locator('[data-fit]').evaluate((el) => /** @type {HTMLFieldSetElement} */ (el).disabled), 'personalizare: încadrarea e dezactivată pe original');
+  await radio('Scaun').check();
+  check(/„Peisaj”/.test((await page.locator('[data-status]').textContent()) ?? ''), 'personalizare: alegerile se păstrează la revenirea pe produs');
+
+  // din galerie direct în personalizare, cu produsul fotografiat
+  await page.locator('.photo-tile__btn').nth(3).click();
+  await page.locator('[data-tryon-link]').click();
+  await page.waitForTimeout(800);
+  check((await page.locator('input[name="produs"]:checked').getAttribute('value')) === 'taburet', 'galerie → personalizare: se deschide produsul din fotografie');
+  check(errors.length === 0, 'fotografii și personalizare: fără erori', errors);
   await context.close();
 }
 

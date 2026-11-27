@@ -1,8 +1,8 @@
-# PLIU — mobilier din carton (site demonstrativ)
+# CartonDesign — mobilier din carton (site demonstrativ)
 
-Site static de prezentare și vânzare demonstrativă pentru un brand de mobilier din carton.
+Site static de prezentare și vânzare demonstrativă pentru mobilier din carton ondulat.
 HTML + CSS + JavaScript (module ES), fără framework și fără pas de build, la fel ca celelalte
-prezentări din acest repository. Numele „PLIU” este temporar.
+prezentări din acest repository.
 
 ## Pornire
 
@@ -13,8 +13,13 @@ npm start            # http://localhost:4173
 ```
 
 Site-ul folosește module ES, deci trebuie servit prin HTTP (nu merge deschis direct ca fișier).
-Orice server static funcționează, de exemplu `python3 -m http.server` din folderul `claudebox`,
-sau GitHub Pages.
+Orice server static funcționează: `python3 -m http.server`, Apache, GitHub Pages.
+
+### Publicare pe puslapunct.ro
+
+Folderul `demo/` de pe server este o clonă a acestui repository. După commit și push:
+`cd ~/web/demo && git pull`. Site-ul apare la adresa folderului (de ex. `/claudebox/`).
+Toate căile sunt relative, deci folderul poate fi redenumit. `node_modules/` nu intră în git.
 
 ## Verificări
 
@@ -22,61 +27,54 @@ sau GitHub Pages.
 | --- | --- |
 | `npm run lint` | ESLint pe tot codul |
 | `npm run typecheck` | TypeScript în mod `checkJs` (tipuri din JSDoc) |
-| `npm test` | teste unitare: coș, prețuri, persistență, geometria montajului |
-| `npm run check:browser -- --out .screenshots` | Chrome headless: toate paginile la 390 / 820 / 1440 px, derulare orizontală, erori în consolă, linkuri, flux complet de coș, animația de montaj, mișcare redusă, meniu mobil, tastatură, acordeon. Salvează capturi. Executabilul Chrome se poate schimba cu `CHROME_PATH`. |
+| `npm test` | teste unitare: coș, prețuri, persistență, geometria montajului, perspectiva imprimeului |
+| `npm run check:browser -- --out .screenshots` | Chrome headless: toate paginile la 390 / 820 / 1440 px, derulare orizontală, erori, linkuri, coș, montaj, mișcare redusă, meniu mobil, tastatură, acordeon, galerie, fereastra de mărire, previzualizarea imprimeului (inclusiv încărcare de fișier). Executabilul Chrome se poate schimba cu `CHROME_PATH`. |
 | `npm run illustrations` | regenerează SVG-urile din `assets/ilustratii/` după modificarea modelelor |
+| `python3 scripts/prepare-photos.py <dir>` | regenerează fotografiile din `assets/foto/` din originale (necesită Pillow) |
+
+## Pagina principală
+
+1. Prima secțiune, valorile (ingenios, frumos, practic)
+2. **Cum se montează**: animație legată de derulare, cu butoane pe etape (mod fără animație pentru `prefers-reduced-motion`)
+3. **Produse**: cele trei produse demonstrative (ilustrații de concept)
+4. **Fotografii** (`#fotografii`): produse reale și fotografii de la târg, cu zonele imprimabile conturate și fereastră de mărire
+5. **Personalizare** (`#personalizare`): vizitatorul alege un produs și o imagine (sau încarcă una) și o vede așezată în perspectivă pe fotografia reală, în locul siglei Everest Ropack. Imaginea încărcată rămâne în browser (`URL.createObjectURL`), nu se trimite nicăieri.
+6. Despre material, Întrebări frecvente, subsol
 
 ## Structură
 
 ```
-index.html            prima pagină: hero, montaj, produse, material, întrebări
-produse.html          catalog
-produs.html?id=…      pagina de produs (galerie, vizualizare interactivă, variante, coș)
-cos.html              coș demonstrativ
-livrare.html, retur.html, confidentialitate.html, termeni.html   pagini marcate „în lucru”
-css/styles.css        toate stilurile
-js/config.js          numele brandului, contact, navigare, paginile informative, cheia coșului
-js/data/products.js   datele demonstrative ale produselor și căile imaginilor
-js/lib/iso.js         motorul care desenează plăcile de carton în SVG
-js/lib/models.js      geometria produselor și secvența de montaj a taburetului
-js/lib/cart.js        logica coșului (localStorage)
-js/ui/*.js            antet/subsol, carduri, montaj, vizualizare interactivă, acordeon
-js/pages/*.js         scriptul fiecărei pagini
-assets/ilustratii/    ilustrațiile de concept generate (SVG)
-scripts/              server local, generator de ilustrații, verificări în browser
-tests/                teste unitare (node --test)
+index.html, produse.html, produs.html?id=…, cos.html, livrare/retur/confidentialitate/termeni.html
+css/styles.css         toate stilurile
+js/config.js           numele brandului, contact, navigare, paginile informative, cheia coșului
+js/data/products.js    produsele demonstrative (prețuri, dimensiuni, ilustrații)
+js/data/photos.js      fotografiile reale și zonele imprimabile (coordonate 0–1)
+js/lib/iso.js          motorul care desenează plăcile de carton în SVG
+js/lib/models.js       geometria produselor și secvența de montaj
+js/lib/homography.js   transformarea în perspectivă pentru previzualizarea imprimeului
+js/lib/cart.js         logica coșului (localStorage)
+js/ui/*.js             antet/subsol, carduri, montaj, vizualizare 3D, galerie, personalizare, acordeon
+js/pages/*.js          scriptul fiecărei pagini
+assets/ilustratii/     ilustrații de concept (SVG generat)
+assets/foto/           fotografii reale (WebP, 640 și 1280 px)
+scripts/               server local, generatoare, verificări în browser
+tests/                 teste unitare (node --test)
 ```
 
-## De înlocuit înainte de lansare
+## De înlocuit sau confirmat înainte de lansare
 
-1. **Numele brandului**: `site.brandName` în `js/config.js`. Mai trebuie înlocuit textul „PLIU” din
-   `<title>`, `meta description` și din `README`; scriptul îl înlocuiește automat în titlu și în
-   elementele `data-brand`.
-2. **Contact**: `contact` în `js/config.js` (e-mail, telefon, oraș, program). Cât timp sunt goale,
-   subsolul afișează mesajul „în lucru”.
-3. **Fotografii reale**: în `js/data/products.js`, la fiecare produs schimbă `images[].src` și `alt`,
-   apoi setează `concept: false`. Eticheta „Ilustrație de concept” dispare automat. Vizualizarea
-   interactivă se ascunde cu `model: null`. Prima imagine apare pe carduri, în catalog și în coș.
-   Imaginea din hero și cea din secțiunea „Despre material” sunt în `index.html`.
-4. **Prețuri și dimensiuni**: `price`, `priceDelta` și `dimensions` în `js/data/products.js`; toate
-   sunt demonstrative.
-5. **Date de la producător** (marcate „în curs de confirmare” pe site): tipul și grosimea cartonului,
-   sarcina maximă, comportamentul la umezeală, întreținerea, reciclarea și fixarea de perete a
-   raftului. Apar în `specs` (produse), în secțiunea „Despre material” și în întrebările frecvente
-   din `index.html`.
-6. **Instrucțiuni de montaj**: animația este o ilustrație de concept pentru taburet, nu o
-   instrucțiune verificată.
-7. **Pagini legale**: Livrare, Retur, Confidențialitate, Termeni. În `js/config.js` → `infoPages`,
-   setează `status: 'ready'` și completează `body` cu textul aprobat.
-8. **Comenzi și plăți**: nu sunt implementate intenționat. Coșul este doar demonstrativ.
-
-## Note de implementare
-
-- Ilustrațiile sunt desenate prin cod. Fiecare piesă e o placă de carton (contur extrudat), cu
-  muchii ondulate, umbre și îmbinări vizibile. Același motor generează SVG-urile statice, animația de
-  montaj și vizualizarea rotibilă, deci reprezentările sunt identice peste tot.
-- Montajul folosește `position: sticky` într-o secțiune mai înaltă decât ecranul: derularea rămâne
-  normală, iar progresul ei controlează ilustrația. Cu `prefers-reduced-motion`, secțiunea are
-  înălțime normală, iar butoanele schimbă direct între trei cadre fixe.
-- Coșul păstrează doar `id`, opțiunile și cantitatea; prețurile se recalculează din date.
-  Datele invalide din localStorage sunt ignorate, iar coșul se sincronizează între taburi.
+1. **Numele brandului**: `site.brandName` în `js/config.js`, plus „CartonDesign” din `<title>` și
+   `meta description` în fișierele `.html`. În logo, a doua parte a numelui („Design”) apare în alt ton.
+2. **Contact**: `contact` în `js/config.js`. Cât timp e gol, subsolul afișează mesajul „în lucru”.
+3. **Fotografii**: imaginile de produs decupate provin din fișiere numite „ChatGPT Image …”. Dacă au
+   fost modificate cu AI dincolo de decupare, eticheta „Produs real” din `js/ui/gallery.js` trebuie
+   ajustată. Fotografia cu o persoană la stand nu a fost folosită.
+4. **Personalizarea**: formatul fișierelor, rezoluția minimă, suprafețele imprimabile și costul sunt
+   marcate „în curs de confirmare”. Zonele din `js/data/photos.js` sunt aproximate manual pe fotografii.
+5. **Produsele demonstrative** (Muchie, Strat, Fantă): prețuri, dimensiuni și ilustrații de concept în
+   `js/data/products.js`. Pentru fotografii: schimbă `images[].src`, apoi `concept: false`.
+6. **Date de la producător** (marcate „în curs de confirmare”): tipul și grosimea cartonului, sarcina
+   maximă, umezeala, întreținerea, reciclarea, fixarea raftului.
+7. **Instrucțiuni de montaj** verificate (animația e o ilustrație de concept).
+8. **Pagini legale**: `infoPages` în `js/config.js` → `status: 'ready'` și textul aprobat în `body`.
+9. **Comenzi și plăți**: neimplementate intenționat; coșul este demonstrativ.
